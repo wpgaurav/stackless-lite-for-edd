@@ -146,7 +146,6 @@ final class ProductSettings
         wp_nonce_field(self::NONCE, self::NONCE . '_nonce');
         echo '<input type="hidden" name="' . esc_attr(self::FIELD . '_present') . '" value="1">';
         echo '<div class="stackless-pwyl-admin">';
-        echo '<p>' . \StacklessEDD\Admin\Documentation::link('pay_what_you_like', __('How this works', 'stackless-lite-edd')) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
         printf(
             '<p class="edd-form-group"><label><input type="checkbox" name="%1$s" value="yes"%2$s> %3$s</label></p>',
             esc_attr(self::FIELD . '_enabled'),

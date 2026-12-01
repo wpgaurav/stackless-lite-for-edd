@@ -28,11 +28,38 @@ final class Assets
         self::$base = STACKLESS_EDD_PLUGIN_URL . 'assets/';
         add_filter('script_loader_src', [self::class, 'filterSrc'], 10, 1);
         add_filter('style_loader_src', [self::class, 'filterSrc'], 10, 1);
+        add_filter('render_block', [self::class, 'dropEddBlockStyle'], 11, 2);
 
         if (!is_admin()) {
             add_action('wp_print_scripts', [self::class, 'deferScripts'], 1);
             add_action('wp_print_footer_scripts', [self::class, 'deferScripts'], 1);
         }
+    }
+
+    /**
+     * EDD enqueues "build/<name>/style-index.css" from its own plugin for every block whose name
+     * contains "edd/", which includes "stackless-edd/…". Those files don't exist (a 404 on every
+     * page with a Stackless block), so take EDD's handle back out after it renders.
+     *
+     * @param mixed $content
+     * @param mixed $block
+     * @return mixed
+     */
+    public static function dropEddBlockStyle($content, $block)
+    {
+        $name = is_array($block) && isset($block['blockName']) && is_string($block['blockName']) ? $block['blockName'] : '';
+        if ($name !== '' && strpos($name, 'stackless-edd/') === 0) {
+            $handle = self::eddBlockStyleHandle($name);
+            wp_dequeue_style($handle);
+            wp_deregister_style($handle);
+        }
+        return $content;
+    }
+
+    /** The style handle EDD's block style loader builds for a block name. */
+    public static function eddBlockStyleHandle(string $blockName): string
+    {
+        return 'edd-' . str_replace('edd/', '', $blockName) . '-style';
     }
 
     /** URL of a Stackless asset (path relative to assets/), minified when available. */

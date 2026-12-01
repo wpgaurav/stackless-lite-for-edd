@@ -58,7 +58,6 @@ final class Admin
 
         wp_nonce_field('stackless_edd_product_enhancements_save', self::NONCE);
         echo '<div class="stackless-pe-panel">';
-        echo '<p class="stackless-docs-field">' . \StacklessEDD\Admin\Documentation::link('product_enhancements', __('How this works', 'stackless-lite-edd')) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
 
         echo '<div class="stackless-pe-group">';
         echo '<p class="stackless-pe-row"><label for="stackless_pe_preset">' . esc_html__('Download type', 'stackless-lite-edd') . '</label>';

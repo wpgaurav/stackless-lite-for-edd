@@ -164,7 +164,6 @@ class Module extends \StacklessEDD\Core\Module
     {
         $downloadId = $post instanceof \WP_Post ? (int) $post->ID : 0;
         echo '<div class="stackless-service-panel">';
-        echo '<p class="stackless-docs-field">' . \StacklessEDD\Admin\Documentation::link('service_products', __('How this works', 'stackless-lite-edd')) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
         echo '<p><label for="stackless_edd_service_instructions"><strong>' . esc_html__('After-payment instructions', 'stackless-lite-edd') . '</strong></label></p>';
         wp_editor((string) get_post_meta($downloadId, self::META_INSTRUCTIONS, true), 'stackless_edd_service_instructions', [
             'textarea_name' => 'stackless_edd_service_instructions',
