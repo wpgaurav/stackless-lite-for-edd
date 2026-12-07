@@ -36,12 +36,12 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('External Downloads', 'stackless-lite-edd');
+        return __('External downloads', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Sell a download on another website: an external buy link replaces the purchase button, with rel and target controls, optional price hiding and outbound click counts. External downloads can never be added to the cart.', 'stackless-lite-edd');
+        return __('Sell a download on another website: an external buy link replaces the purchase button, with optional price hiding and click counts.', 'stackless-lite-edd');
     }
 
     public function group(): string

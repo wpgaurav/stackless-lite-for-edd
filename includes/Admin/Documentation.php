@@ -237,19 +237,16 @@ final class Documentation
     /**
      * Module id => its meta box on the download edit screen. register() ends each box with the
      * module's help row, so the modules don't print it themselves. Lite drops the Pro rows.
+     * Modules with a tab in the Stackless box (DownloadTabs) get their "?" in the tab instead.
      */
     private const BOXES = [
         'buy_links' => 'stackless-edd-buy-link',
-        'product_enhancements' => 'stackless-edd-product-details',
-        'extra_enhancements' => 'stackless-edd-checkout-options',
-        'pay_what_you_like' => 'stackless-edd-pay-what-you-like',
-        'service_products' => 'stackless-edd-service',
-        'polar_gateway' => 'stackless-edd-polar-products',
     ];
 
     public static function register(): void
     {
         add_action('add_meta_boxes_download', [self::class, 'wrapBoxes'], 999);
+        DownloadTabs::register();
         add_action('admin_print_styles-post.php', [self::class, 'downloadScreen']);
         add_action('admin_print_styles-post-new.php', [self::class, 'downloadScreen']);
     }

@@ -12,6 +12,7 @@
  * @var string $context        checkout
  * @var string $mode           order|setup
  * @var bool   $requires_vault
+ * @var bool   $renews_by_invoice Subscriptions bought now renew by emailed invoice (nothing is saved at PayPal).
  * @var string $intent         capture|authorize
  * @var string $currency
  * @var string $total
@@ -30,6 +31,8 @@ defined('ABSPATH') || exit;
 
 	<?php if ($requires_vault) : ?>
 		<p class="stackless-paypal__vault-note"><?php esc_html_e('Your PayPal account or card will be saved at PayPal so future subscription payments are taken automatically. You can remove it any time from your account page.', 'stackless-lite-edd'); ?></p>
+	<?php elseif (!empty($renews_by_invoice)) : ?>
+		<p class="stackless-paypal__vault-note"><?php esc_html_e('You pay with PayPal today. Before each renewal, we email you an invoice to pay.', 'stackless-lite-edd'); ?></p>
 	<?php endif; ?>
 
 	<div
@@ -38,6 +41,7 @@ defined('ABSPATH') || exit;
 		data-context="<?php echo esc_attr($context); ?>"
 		data-mode="<?php echo esc_attr($mode); ?>"
 		data-vault="<?php echo $requires_vault ? '1' : '0'; ?>"
+		data-invoice="<?php echo !empty($renews_by_invoice) ? '1' : '0'; ?>"
 		data-intent="<?php echo esc_attr($intent); ?>"
 		data-currency="<?php echo esc_attr($currency); ?>"
 		data-total="<?php echo esc_attr($total); ?>"

@@ -29,7 +29,7 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function description(): string
     {
-        return __('Take UPI, cards, netbanking and wallets with Razorpay Checkout, and renew subscriptions automatically through card e-mandates, UPI Autopay and eNACH. Renewal debits start early to cover the bank\'s pre-debit notice, and settle, refund and sync through Razorpay\'s signed webhook.', 'stackless-lite-edd');
+        return __('Take UPI, cards, netbanking and wallets with Razorpay, and renew subscriptions through card e-mandates, UPI Autopay and eNACH.', 'stackless-lite-edd');
     }
 
     public function group(): string

@@ -84,7 +84,11 @@ final class Webhooks
 
         try {
             $note = self::dispatch($type, $object, $mode);
-            EventStore::complete($event_id, 'processed', $note);
+            if (!EventStore::complete($event_id, 'processed', $note)) {
+                // Confirm only once the result is saved; Stripe delivers the event again.
+                Settings::log(sprintf('Webhook %s (%s) processed but its result could not be saved; asking Stripe to retry.', $type, $event_id), 'warning');
+                return new \WP_REST_Response(['received' => false, 'retry' => true], 503);
+            }
             WebhookFailures::resolve($event_id);
             Settings::log(sprintf('Webhook %s (%s): %s', $type, $event_id, $note), 'info');
         } catch (\RuntimeException $e) {

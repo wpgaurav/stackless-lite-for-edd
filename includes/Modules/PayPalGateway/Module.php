@@ -26,7 +26,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('PayPal Smart Buttons and Pay Later at checkout, with optional card fields, Fastlane, Apple Pay and Google Pay. Refunds, and saved PayPal accounts and cards that renew subscriptions automatically. Uses PayPal’s REST APIs directly.', 'stackless-lite-edd');
+        return __('PayPal buttons and Pay Later, with optional card fields, Fastlane, Apple Pay and Google Pay, refunds and saved methods for renewals.', 'stackless-lite-edd');
     }
 
     public function group(): string
@@ -57,6 +57,9 @@ final class Module extends BaseModule
         Ajax::register();
         Refunds::register();
         Account::register();
+        if (is_admin()) {
+            DisputeAdmin::register();
+        }
     }
 
     /* ---- Settings ------------------------------------------------------------- */
@@ -146,6 +149,17 @@ final class Module extends BaseModule
                     'authorize' => __('Authorize only (capture when the order status changes to Completed)', 'stackless-lite-edd'),
                 ],
                 'desc' => __('Subscription orders are always captured immediately. Revoking an authorized order voids the authorization.', 'stackless-lite-edd'),
+            ],
+            [
+                'id' => $p . 'vault',
+                'type' => 'select',
+                'title' => __('Subscription renewals', 'stackless-lite-edd'),
+                'default' => 'yes',
+                'options' => [
+                    'yes' => __('Save the PayPal account or card and charge renewals automatically (needs Vault)', 'stackless-lite-edd'),
+                    'no' => __('Don’t save PayPal accounts or cards; renewals are paid by emailed invoice', 'stackless-lite-edd'),
+                ],
+                'desc' => __('Saving needs Vault (Save payment methods) turned on for your PayPal app. If PayPal refuses to save one, the purchase still goes through and that subscription renews by invoice. Free trials need a saved account, so PayPal isn’t offered for them when nothing is saved.', 'stackless-lite-edd'),
             ],
             [
                 'id' => $p . 'brand_name',
@@ -293,7 +307,13 @@ final class Module extends BaseModule
         foreach (['live', 'sandbox'] as $environment) {
             $gateway->apiFor($environment)->forgetToken();
         }
+        // Saving the settings (after turning on Vault in PayPal, say) lets checkouts ask PayPal to save again.
+        Vault::forgetRefusals();
+        foreach (['live', 'sandbox'] as $environment) {
+            $this->addMissingEvents($gateway, $environment);
+        }
         if (!$gateway->isEnabled()) {
+            Fields::persistErrors();
             return;
         }
         $api = $gateway->api();
@@ -310,6 +330,39 @@ final class Module extends BaseModule
         }
         // The settings screen stored its errors before this action ran.
         Fields::persistErrors();
+    }
+
+    /**
+     * A webhook added by hand for an older version lacks the events this one handles (disputes,
+     * say): subscribe it to them, so the store owner does not have to edit it in PayPal.
+     */
+    private function addMissingEvents(Gateway $gateway, string $environment): void
+    {
+        $id = $gateway->webhookId($environment);
+        $api = $gateway->apiFor($environment);
+        if ($id === '' || !$api->hasCredentials()) {
+            return;
+        }
+        $webhook = $api->getWebhook($id);
+        if (is_wp_error($webhook)) {
+            return; // A wrong ID or credentials are reported by the checks below.
+        }
+        $current = (array) ($webhook['event_types'] ?? []);
+        $missing = Webhook::missingEvents($current);
+        if (!$missing) {
+            return;
+        }
+        $kept = array_filter(array_map(static function ($type): string {
+            return strtoupper((string) (is_array($type) ? ($type['name'] ?? '') : $type));
+        }, $current));
+        $label = $environment === 'sandbox' ? __('sandbox', 'stackless-lite-edd') : __('live', 'stackless-lite-edd');
+        $updated = $api->updateWebhookEvents($id, array_values(array_unique(array_merge($kept, Webhook::EVENTS))));
+        if (is_wp_error($updated)) {
+            /* translators: 1: sandbox or live, 2: PayPal error message */
+            Fields::addError(sprintf(__('Adding the new events to the %1$s PayPal webhook failed: %2$s', 'stackless-lite-edd'), $label, $updated->get_error_message()));
+            return;
+        }
+        $gateway->log(sprintf('The %s webhook now also sends %s.', $environment, implode(', ', $missing)));
     }
 
     /* ---- Requests ------------------------------------------------------------- */
@@ -411,6 +464,7 @@ final class Module extends BaseModule
                 'error' => __('PayPal could not start. Please try again or choose another payment method.', 'stackless-lite-edd'),
                 'approved' => __('PayPal approved. Finishing your purchase…', 'stackless-lite-edd'),
                 'saving' => __('Your PayPal account will be saved for future payments.', 'stackless-lite-edd'),
+                'invoiceRenewals' => __('You pay with PayPal today. Before each renewal, we email you an invoice to pay.', 'stackless-lite-edd'),
                 'unavailable' => __('PayPal is not available for this currency.', 'stackless-lite-edd'),
                 'cancelled' => __('You closed PayPal before finishing. Use the button again when you are ready.', 'stackless-lite-edd'),
                 'savingAccount' => __('PayPal approved. Saving your account…', 'stackless-lite-edd'),

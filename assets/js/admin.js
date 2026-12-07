@@ -1,7 +1,36 @@
-/* Stackless dashboard: instant module switches, search and filters. */
+/* Stackless admin screens: copy buttons (UI::token) everywhere; on the Dashboard, instant module
+   switches, search and filters. */
 (function () {
   'use strict';
   var cfg = window.stacklessEddAdmin || {};
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-stackless-copy-value]') : null;
+    if (!btn) {
+      return;
+    }
+    var value = btn.getAttribute('data-stackless-copy-value') || '';
+    var done = function () {
+      btn.classList.add('is-copied');
+      var label = btn.getAttribute('data-copied') || (cfg.i18n && cfg.i18n.copied) || 'Copied';
+      if (window.StacklessEddToast) { window.StacklessEddToast.success(label); }
+      window.setTimeout(function () { btn.classList.remove('is-copied'); }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () {});
+      return;
+    }
+    var field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    try { if (document.execCommand('copy')) { done(); } } catch (err) { /* nothing to copy with */ }
+    document.body.removeChild(field);
+  });
+
   var root = document.querySelector('.stackless-dashboard');
   if (!root) {
     return;
@@ -47,11 +76,13 @@
     card.dataset.state = on ? 'on' : 'off';
     var sw = card.querySelector('.stackless-switch');
     if (sw) { sw.setAttribute('aria-checked', on ? 'true' : 'false'); }
-    var link = card.querySelector('.stackless-card__link');
+    var link = card.querySelector('.stackless-card__link--settings');
     if (link) {
       link.hidden = !state.settingsUrl;
       if (state.settingsUrl) { link.href = state.settingsUrl; }
     }
+    var open = card.querySelector('.stackless-card__link--open');
+    if (open) { open.hidden = !on; }
     var also = card.querySelector('.stackless-card__also');
     if (also) { also.remove(); }
     var blocked = card.querySelector('.stackless-card__blocked');

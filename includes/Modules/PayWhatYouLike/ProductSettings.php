@@ -131,9 +131,17 @@ final class ProductSettings
      * Download editor
      * ------------------------------------------------------------------- */
 
+    /** The Pay what you like tab in the download screen's Stackless box (Selling). */
     public function addMetaBox(): void
     {
-        add_meta_box('stackless-edd-pay-what-you-like', __('Pay what you like', 'stackless-lite-edd'), [$this, 'panel'], 'download', 'normal', 'default');
+        \StacklessEDD\Admin\DownloadTabs::add('stackless-edd-pay-what-you-like', [
+            'module' => 'pay_what_you_like',
+            'title' => __('Pay what you like', 'stackless-lite-edd'),
+            'group' => 'selling',
+            'order' => 30,
+            'callback' => [$this, 'panel'],
+            'meta' => [self::META, self::META_PRICES],
+        ]);
     }
 
     /** @param mixed $post */

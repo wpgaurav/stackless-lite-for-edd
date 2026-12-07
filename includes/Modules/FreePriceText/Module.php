@@ -26,7 +26,7 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Free Price Text', 'stackless-lite-edd');
+        return __('Free price text', 'stackless-lite-edd');
     }
 
     public function description(): string

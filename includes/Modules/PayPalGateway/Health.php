@@ -62,6 +62,14 @@ final class Health
         if ($environment === 'sandbox' && class_exists(LiveStore::class) && LiveStore::isLive()) {
             $issues[] = self::issue('warning', __('PayPal is in sandbox mode on the live store', 'stackless-lite-edd'), __('Customers cannot pay with real PayPal accounts until sandbox mode is turned off.', 'stackless-lite-edd'), $url);
         }
+        $refusal = $gateway->savesPaymentMethods() ? Vault::refusal($environment) : null;
+        if ($refusal) {
+            $issues[] = self::issue('warning', __('PayPal refused to save a buyer’s payment method', 'stackless-lite-edd'), sprintf(
+                /* translators: %s: PayPal issue code */
+                __('PayPal answered %s. For 12 hours, checkouts don’t ask PayPal to save, and new subscriptions paid with PayPal renew by invoice. Turn on Vault (Save payment methods) for your PayPal app, then save the PayPal settings to try again.', 'stackless-lite-edd'),
+                $refusal['issue'] !== '' ? $refusal['issue'] : __('no reason given', 'stackless-lite-edd')
+            ), $url);
+        }
         if ($gateway->setting('fastlane', 'no') === 'yes' && !$gateway->cardFieldsEnabled()) {
             $issues[] = self::issue('info', __('Fastlane needs the PayPal card fields', 'stackless-lite-edd'), __('Turn on card fields too, or Fastlane stays hidden.', 'stackless-lite-edd'), $url);
         }

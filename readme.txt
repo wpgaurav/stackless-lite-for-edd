@@ -4,7 +4,7 @@ Tags: easy digital downloads, stripe, paypal, wishlist, pay what you want
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +167,17 @@ No. Data is kept unless you define `STACKLESS_EDD_REMOVE_ALL_DATA` as `true` in 
 From gauravtiwari.org, without a license key. Updates show up on Dashboard → Updates like any other plugin, and each package is checked against its published SHA-256 checksum before it installs.
 
 == Changelog ==
+
+= 2.4.0 =
+* New: German, Spanish, French and Italian translations for every string, including the block editor and checkout scripts.
+* New: PayPal disputes. An inquiry, claim or chargeback shows on the order with its reason, amount and response deadline, with Refund customer and Accept dispute while PayPal waits for you. A staging copy never accepts.
+* Improved: every Stackless screen shares one header with a Documentation link beside the title, one highlighted action, and empty lists that show one card instead of empty tables and filters.
+* Improved: the download edit screen has one Stackless box with grouped tabs instead of a separate box per section, and opens on the tab you used last. Every setting saves exactly as before.
+* Improved: module names are in sentence case with short two-line descriptions, and the Pro module cards match Stackless for EDD word for word.
+* Improved: on a phone no Stackless screen scrolls sideways, and Settings folds its module list into one row above the form.
+* Fixed: Stripe confirms a webhook only after its result is saved, so Stripe retries anything that wasn't recorded.
+* Fixed: after an update, browsers and caching proxies could keep serving the previous version's styles and scripts. Each file link now changes whenever its file does.
+* Fixed: the Wishlist block's text could not be translated.
 
 = 2.3.0 =
 * Improved: the download editor has a "?" help button in place of rows of documentation links, with a one-line summary of each section.

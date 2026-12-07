@@ -2,6 +2,8 @@
 .stackless-badge--pro { border-color: color-mix(in srgb, var(--stackless-accent) 40%, #fff); background: var(--stackless-accent-soft); color: var(--stackless-accent); font-weight: 600; }
 .stackless-card--locked { background: #fbfbfc; }
 .stackless-card--locked .stackless-card__title { color: var(--stackless-text); }
+/* Footer like a Pro card's: the text link on the left, the accent link (Upgrade, like Settings) on the right. */
+.stackless-card--locked .stackless-card__link { margin-left: auto; }
 .stackless-header__link--upgrade, .stackless-header__link--upgrade:hover { color: var(--stackless-accent); font-weight: 600; }
 .stackless-pro-details { padding-bottom: 20px; }
 .stackless-pro-details__title { margin: 20px 0 8px; font-size: 14px; }

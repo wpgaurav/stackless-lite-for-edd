@@ -44,12 +44,12 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Min/Max Quantity', 'stackless-lite-edd');
+        return __('Min/max quantity', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Set minimum, maximum and step quantities store-wide, per download and per price option. Enforced on purchase forms, the checkout cart and at checkout.', 'stackless-lite-edd');
+        return __('Set minimum, maximum and step quantities store-wide, per download and per price option, enforced in the cart and at checkout.', 'stackless-lite-edd');
     }
 
     public function group(): string

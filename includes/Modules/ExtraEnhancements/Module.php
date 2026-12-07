@@ -27,15 +27,15 @@ final class Module extends BaseModule
 
     public function title(): string
     {
-        return __('Extra Enhancements', 'stackless-lite-edd');
+        return __('Extra enhancements', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
         if (!self::hasAlerts()) {
-            return __('Small fixes with their own switches: payment methods and an after-purchase link per download, ?coupon= links that stick, internal test emails that skip accounts and integrations, and a checkout guard against throwaway emails and card testing.', 'stackless-lite-edd');
+            return __('Small fixes with their own switches: per-download payment methods, sticky ?coupon= links, internal test emails and a checkout guard.', 'stackless-lite-edd');
         }
-        return __('Small fixes with their own switches: email alerts for failed live payments, payment methods and an after-purchase link per download, ?coupon= links that stick, internal test emails that skip accounts and integrations, and a checkout guard against throwaway emails and card testing.', 'stackless-lite-edd');
+        return __('Small fixes with their own switches: failed-payment alerts, per-download payment methods, sticky ?coupon= links and a checkout guard.', 'stackless-lite-edd');
     }
 
     /** Payment failure alerts watch the Stackless gateways, so builds without those gateways (Stackless Lite) leave them out. */
@@ -63,8 +63,10 @@ final class Module extends BaseModule
         ];
         return array_merge($alerts, [
             ['type' => 'title', 'id' => $p . 'checkout_section', 'title' => __('Checkout', 'stackless-lite-edd')],
-            ['type' => 'checkbox', 'id' => $p . 'product_checkout', 'title' => __('Per-download checkout', 'stackless-lite-edd'), 'desc' => __('Choose payment methods and an after-purchase link on each download (the Checkout box on the download screen)', 'stackless-lite-edd'), 'default' => 'yes'],
+            ['type' => 'checkbox', 'id' => $p . 'product_checkout', 'title' => __('Per-download checkout', 'stackless-lite-edd'), 'desc' => __('Choose payment methods and an after-purchase link on each download (the Checkout tab on the download screen)', 'stackless-lite-edd'), 'default' => 'yes'],
             ['type' => 'checkbox', 'id' => $p . 'coupon_links', 'title' => __('Coupon links', 'stackless-lite-edd'), 'desc' => __('Any store link with ?coupon=CODE keeps the discount code for a day and applies it once the visitor has a cart', 'stackless-lite-edd'), 'default' => 'yes'],
+        // Stackless Lite leaves out payment method links.
+        ], class_exists(PaymentMethodLinks::class) ? [PaymentMethodLinks::field($p)] : [], [
             ['type' => 'sectionend', 'id' => $p . 'checkout_section'],
 
             ['type' => 'title', 'id' => $p . 'internal_section', 'title' => __('Internal and test emails', 'stackless-lite-edd'), 'desc' => __('Orders from these addresses or domains are recorded as usual but don’t get an account from EDD’s automatic account creation and don’t run integrations (such as the Stackless FluentCRM sync). Use it for your own test purchases.', 'stackless-lite-edd')],
@@ -96,6 +98,9 @@ final class Module extends BaseModule
         }
         if ($this->on('coupon_links')) {
             (new CouponLinks())->register();
+        }
+        if (class_exists(PaymentMethodLinks::class) && $this->on('payment_method_links')) {
+            (new PaymentMethodLinks())->register();
         }
         $internal = InternalEmails::parse((string) $this->option('internal_emails', ''));
         if ($internal) {

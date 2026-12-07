@@ -338,7 +338,9 @@ final class ExternalRefunds
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- only when the list is cut.
             $total = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->edd_ordermeta} WHERE meta_key = %s", self::META_OPEN));
         }
-        ExtraPayments::box(__('Refunds to record by hand', 'stackless-lite-edd'), $items, $total);
+        /* translators: %d: number of refunds */
+        $line = sprintf(_n('%d refund to record by hand.', '%d refunds to record by hand.', $total, 'stackless-lite-edd'), $total);
+        ExtraPayments::box(__('Refunds to record by hand', 'stackless-lite-edd'), $items, $total, $line);
     }
 
     /** @param array<string,mixed> $row */

@@ -24,7 +24,7 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Sold Count', 'stackless-lite-edd');
+        return __('Sold count', 'stackless-lite-edd');
     }
 
     public function description(): string

@@ -50,7 +50,7 @@ class OrderBuilder
 
         $checkoutUrl = edd_get_checkout_uri();
         return $this->finish([
-            'intent' => $vault ? 'CAPTURE' : strtoupper($this->gateway->intent()),
+            'intent' => $vault || stackless_edd_cart_requires_saved_payment_method() ? 'CAPTURE' : strtoupper($this->gateway->intent()),
             'purchase_units' => [$unit],
         ], $funding, $vault, $checkoutUrl, $checkoutUrl, ['context' => 'cart']);
     }
@@ -65,7 +65,7 @@ class OrderBuilder
         $unit = $this->purchaseUnit($order);
         $cancel = Orders::payUrl($order);
         return $this->finish([
-            'intent' => $vault ? 'CAPTURE' : strtoupper($this->gateway->intent()),
+            'intent' => $vault || stackless_edd_order_requires_saved_payment_method((int) $order->id) ? 'CAPTURE' : strtoupper($this->gateway->intent()),
             'purchase_units' => [$unit],
         ], $funding, $vault, $returnUrl !== '' ? $returnUrl : $cancel, $cancel, ['context' => 'order', 'order' => $order]);
     }

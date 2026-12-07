@@ -29,6 +29,9 @@ final class Webhook
         'PAYMENT.CAPTURE.REVERSED',
         'VAULT.PAYMENT-TOKEN.CREATED',
         'VAULT.PAYMENT-TOKEN.DELETED',
+        'CUSTOMER.DISPUTE.CREATED',
+        'CUSTOMER.DISPUTE.UPDATED',
+        'CUSTOMER.DISPUTE.RESOLVED',
     ];
 
     /** Transmissions older than this are refused even with a valid signature (PayPal retries for 3 days). */
@@ -68,6 +71,9 @@ final class Webhook
             'PAYMENT.CAPTURE.REVERSED' => 'onCaptureReversed',
             'VAULT.PAYMENT-TOKEN.CREATED' => 'onVaultCreated',
             'VAULT.PAYMENT-TOKEN.DELETED' => 'onVaultDeleted',
+            'CUSTOMER.DISPUTE.CREATED' => 'onDispute',
+            'CUSTOMER.DISPUTE.UPDATED' => 'onDispute',
+            'CUSTOMER.DISPUTE.RESOLVED' => 'onDispute',
         ];
         return $map[strtoupper($type)] ?? null;
     }
@@ -177,7 +183,7 @@ final class Webhook
             return new \WP_REST_Response(['received' => true, 'ignored' => true], 200);
         }
 
-        $claim = WebhookLog::claim($eventId, $type, (string) ($resource['id'] ?? ''));
+        $claim = WebhookLog::claim($eventId, $type, (string) ($resource['id'] ?? Disputes::id(Disputes::from($resource))));
         if ($claim === 'duplicate') {
             return new \WP_REST_Response(['received' => true, 'duplicate' => true], 200);
         }
@@ -433,6 +439,32 @@ final class Webhook
         $tokenId = $payments->saveToken($order, $vaultId, (string) ($source['email_address'] ?? ''), (string) ($source['account_id'] ?? ''), $customerId, Orders::meta($orderId, Gateway::META_ENV));
         $payments->attachToken($order, $tokenId, $vaultId, $customerId);
         return 'saved';
+    }
+
+    /** CUSTOMER.DISPUTE.CREATED, .UPDATED and .RESOLVED. */
+    public function onDispute(array $resource): string
+    {
+        return (new Disputes())->apply(Disputes::from($resource), $this->gateway->environment());
+    }
+
+    /**
+     * Events this site needs that a webhook does not subscribe to (one added for an older version).
+     * A "*" subscription receives everything.
+     *
+     * @param array $eventTypes PayPal's event_types list: [['name' => ...], ...].
+     * @return string[]
+     */
+    public static function missingEvents(array $eventTypes): array
+    {
+        $names = [];
+        foreach ($eventTypes as $type) {
+            $name = strtoupper((string) (is_array($type) ? ($type['name'] ?? '') : $type));
+            if ($name === '*') {
+                return [];
+            }
+            $names[] = $name;
+        }
+        return array_values(array_diff(self::EVENTS, $names));
     }
 
     /** The buyer removed us in their PayPal account: drop the saved account so renewals stop trying it. */

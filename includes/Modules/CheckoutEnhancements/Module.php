@@ -38,12 +38,12 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Checkout Enhancements', 'stackless-lite-edd');
+        return __('Checkout enhancements', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Consent checkboxes with stored proof, a shorter checkout for free orders, a "Get it for free" button, your own checkout wording, and a trust block under the payment details.', 'stackless-lite-edd');
+        return __('Consent checkboxes with stored proof, a shorter checkout for free orders, your own checkout wording and a trust block.', 'stackless-lite-edd');
     }
 
     public function group(): string

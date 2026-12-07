@@ -58,6 +58,15 @@ abstract class Module
         return [];
     }
 
+    /**
+     * URL of the module's own admin screen under the Stackless menu ('' when it has none). The
+     * Dashboard card links to it with "Open" while the module is on.
+     */
+    public function screenUrl(): string
+    {
+        return '';
+    }
+
     /** Runs on plugin activation and on version change, even when disabled. Create tables here (dbDelta). */
     public function install(): void
     {

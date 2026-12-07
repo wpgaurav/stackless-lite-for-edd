@@ -28,12 +28,12 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Pay What You Like', 'stackless-lite-edd');
+        return __('Pay what you like', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Let buyers choose what to pay for a download, with a minimum, a suggested amount, quick amounts and an optional maximum. Works on purchase buttons, the checkout and buy links.', 'stackless-lite-edd');
+        return __('Let buyers choose what to pay for a download, with a minimum, a suggested amount, quick amounts and an optional maximum.', 'stackless-lite-edd');
     }
 
     public function group(): string
@@ -52,7 +52,7 @@ final class Module extends \StacklessEDD\Core\Module
     {
         $p = 'stackless_edd_pay_what_you_like_';
         return [
-            ['type' => 'title', 'id' => $p . 'section', 'title' => __('Pay what you like', 'stackless-lite-edd'), 'desc' => __('Turn it on per download in the "Pay what you like" box of the download editor. Each download\'s price is its minimum unless you set a lower one, so a price of 0 makes it "free, or pay what you like". Subscription downloads keep their set price.', 'stackless-lite-edd')],
+            ['type' => 'title', 'id' => $p . 'section', 'title' => __('Pay what you like', 'stackless-lite-edd'), 'desc' => __('Turn it on per download in the "Pay what you like" tab of the download editor. Each download\'s price is its minimum unless you set a lower one, so a price of 0 makes it "free, or pay what you like". Subscription downloads keep their set price.', 'stackless-lite-edd')],
             ['type' => 'text', 'id' => $p . 'heading', 'title' => __('Heading', 'stackless-lite-edd'), 'default' => __('Name your price', 'stackless-lite-edd'), 'desc_tip' => __('Label of the amount field on purchase forms and heading of the box at checkout.', 'stackless-lite-edd'), 'css' => 'min-width:260px'],
             ['type' => 'text', 'id' => $p . 'note', 'title' => __('Line under the heading', 'stackless-lite-edd'), 'default' => '', 'desc_tip' => __('Optional, for example "Every amount helps keep this project going."', 'stackless-lite-edd'), 'css' => 'min-width:360px'],
             ['type' => 'checkbox', 'id' => $p . 'product_field', 'title' => __('Purchase buttons', 'stackless-lite-edd'), 'desc' => __('Show the amount field above the purchase button. When off, buyers choose their amount at checkout.', 'stackless-lite-edd'), 'default' => 'yes'],

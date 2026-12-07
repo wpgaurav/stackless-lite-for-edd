@@ -3,12 +3,13 @@
  * Plugin Name: Stackless Lite for EDD
  * Plugin URI: https://gauravtiwari.org/product/stackless-lite-for-edd/
  * Description: Free store tools for Easy Digital Downloads: wishlists, saved carts, pay what you like, buy links, quantity limits, checkout consents and more. Switch on only what you use.
- * Version: 2.3.0
+ * Version: 2.4.0
  * Author: Gaurav Tiwari
  * Author URI: https://gauravtiwari.org
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: stackless-lite-edd
+ * Domain Path: /languages
  * Requires at least: 6.7
  * Requires PHP: 8.0
  * Update URI: https://gauravtiwari.org/product/stackless-lite-for-edd/
@@ -49,7 +50,7 @@ if (defined('STACKLESS_EDD_VERSION')
     return;
 }
 
-define('STACKLESS_EDD_VERSION', '2.3.0');
+define('STACKLESS_EDD_VERSION', '2.4.0');
 define('STACKLESS_EDD_LITE', true);
 define('STACKLESS_EDD_PLUGIN_FILE', __FILE__);
 define('STACKLESS_EDD_PLUGIN_PATH', plugin_dir_path(__FILE__));
@@ -75,6 +76,8 @@ spl_autoload_register(function ($class) {
 require_once STACKLESS_EDD_PLUGIN_PATH . 'includes/functions.php';
 
 add_action('plugins_loaded', function () {
+    // German, Spanish, French and Italian ship in languages/ (built from the Stackless for EDD translations).
+    load_plugin_textdomain('stackless-lite-edd', false, dirname(plugin_basename(__FILE__)) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- translations ship in languages/.
     // Updates keep working even while Easy Digital Downloads is missing.
     \StacklessEDD\Core\LiteUpdater::boot();
     if (!\StacklessEDD\Core\Requirements::met()) {

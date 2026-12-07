@@ -28,12 +28,12 @@ class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Service Products', 'stackless-lite-edd');
+        return __('Service products', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Mark downloads as services, with after-payment instructions and an optional booking or intake link on the purchase confirmation, the receipt email and the customer account.', 'stackless-lite-edd');
+        return __('Mark downloads as services, with after-payment instructions and an optional booking or intake link after purchase.', 'stackless-lite-edd');
     }
 
     public function group(): string
@@ -80,7 +80,6 @@ class Module extends \StacklessEDD\Core\Module
         add_action('edd_meta_box_settings_fields', [$this, 'toggle'], 15, 2);
         add_action('add_meta_boxes_download', [$this, 'metaBox']);
         add_action('edd_save_download', [$this, 'save'], 10, 2);
-        add_action('admin_enqueue_scripts', [$this, 'adminAssets']);
         add_action('admin_notices', [$this, 'notices']);
 
         // Orders.
@@ -143,20 +142,24 @@ class Module extends \StacklessEDD\Core\Module
             printf('<label><input type="checkbox" name="%1$s" id="%1$s" value="1" %2$s> %3$s</label>', esc_attr(self::META), checked(self::isService($downloadId), true, false), esc_html__('Service', 'stackless-lite-edd'));
         }
         echo '<input type="hidden" name="stackless_edd_service_present" value="1">';
-        echo '</div><p class="description edd-form-group__help">' . esc_html__('Customers get the instructions from the Service box after paying.', 'stackless-lite-edd') . '</p></div>';
+        echo '</div><p class="description edd-form-group__help">' . esc_html__('Customers get the instructions from the Service tab after paying.', 'stackless-lite-edd') . '</p></div>';
     }
 
+    /**
+     * The Service tab in the download screen's Stackless box (Delivery). It shows while the
+     * download's "Service" option is ticked.
+     */
     public function metaBox(): void
     {
-        add_meta_box('stackless-edd-service', __('Service', 'stackless-lite-edd'), [$this, 'panel'], 'download', 'normal', 'default');
-    }
-
-    public function adminAssets(string $hook): void
-    {
-        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-        if ($screen && $screen->id === 'download') {
-            wp_enqueue_script('stackless-edd-service_products-admin', STACKLESS_EDD_PLUGIN_URL . 'assets/service_products/admin.js', ['jquery'], STACKLESS_EDD_VERSION, true);
-        }
+        \StacklessEDD\Admin\DownloadTabs::add('stackless-edd-service', [
+            'module' => 'service_products',
+            'title' => __('Service', 'stackless-lite-edd'),
+            'group' => 'delivery',
+            'order' => 30,
+            'callback' => [$this, 'panel'],
+            'show_if' => self::META,
+            'meta' => [self::META_INSTRUCTIONS, self::META_LINK],
+        ]);
     }
 
     /** @param \WP_Post $post */

@@ -22,7 +22,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Paystack for stores in Nigeria, Ghana, South Africa, Kenya and Côte d’Ivoire: cards, bank transfer, USSD, mobile money and Apple Pay on Paystack’s hosted checkout. Each payment is verified with Paystack before the order is marked paid, refunds go back through Paystack, and signed webhooks bring in refunds and disputes made in the Paystack dashboard.', 'stackless-lite-edd');
+        return __('Paystack for Nigeria, Ghana, South Africa, Kenya and Côte d’Ivoire: cards, bank transfer, USSD and mobile money, with refunds.', 'stackless-lite-edd');
     }
 
     public function group(): string

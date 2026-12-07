@@ -78,7 +78,34 @@ final class Assets
         if (!is_string($src) || self::$base === '' || strpos($src, self::$base) !== 0) {
             return $src;
         }
-        return self::minifiedUrl($src);
+        return self::versioned(self::minifiedUrl($src));
+    }
+
+    /**
+     * Adds the file's modification time to its "ver" query argument ("2.4.0" becomes "2.4.0.1733580000"),
+     * so a browser or CDN that cached an asset under the same plugin version fetches it again after
+     * the file changes. Nothing changes for files that can't be read.
+     */
+    public static function versioned(string $url): string
+    {
+        $assets = STACKLESS_EDD_PLUGIN_URL . 'assets/';
+        if (strpos($url, $assets) !== 0) {
+            return $url;
+        }
+        $parts = explode('?', $url, 2);
+        $file = STACKLESS_EDD_PLUGIN_PATH . 'assets/' . substr($parts[0], strlen($assets));
+        if (strpos($file, '..') !== false || !is_readable($file)) {
+            return $url;
+        }
+        $mtime = (string) filemtime($file);
+        $query = [];
+        parse_str($parts[1] ?? '', $query);
+        $version = isset($query['ver']) && is_scalar($query['ver']) ? (string) $query['ver'] : '';
+        if ($version !== '' && substr($version, -strlen($mtime)) === $mtime) {
+            return $url;
+        }
+        $query['ver'] = $version !== '' ? $version . '.' . $mtime : $mtime;
+        return $parts[0] . '?' . http_build_query($query, '', '&');
     }
 
     /** Swap foo.js → foo.min.js (and .css) when the minified file exists on disk. */

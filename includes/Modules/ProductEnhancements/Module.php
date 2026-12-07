@@ -28,12 +28,12 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Product Details Table', 'stackless-lite-edd');
+        return __('Product details table', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Add a specifications table to downloads with presets for physical goods, downloads, books, software and services. Values fill in from EDD data and feed product schema.', 'stackless-lite-edd');
+        return __('Add a specifications table to downloads, with presets for goods, books, software and services. Values also feed product schema.', 'stackless-lite-edd');
     }
 
     public function group(): string
@@ -46,7 +46,7 @@ final class Module extends \StacklessEDD\Core\Module
         $p = 'stackless_edd_product_enhancements_';
         return [
             /* translators: %s: shortcode */
-            ['type' => 'title', 'id' => $p . 'section', 'title' => __('Product details table', 'stackless-lite-edd'), 'desc' => sprintf(__('Fill in details per download in the Details table box on the download editor. The shortcode %s places the table anywhere; add id="123" outside download pages.', 'stackless-lite-edd'), '[' . self::SHORTCODE . ']')],
+            ['type' => 'title', 'id' => $p . 'section', 'title' => __('Product details table', 'stackless-lite-edd'), 'desc' => sprintf(__('Fill in details per download in the Details table tab on the download editor. The shortcode %s places the table anywhere; add id="123" outside download pages.', 'stackless-lite-edd'), '[' . self::SHORTCODE . ']')],
             ['type' => 'select', 'id' => $p . 'placement', 'title' => __('Placement', 'stackless-lite-edd'), 'default' => 'below_button', 'options' => [
                 'below_button' => __('Below the purchase button', 'stackless-lite-edd'),
                 'below_description' => __('Below the description, above the purchase button', 'stackless-lite-edd'),

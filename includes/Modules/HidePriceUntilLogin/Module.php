@@ -40,7 +40,7 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Hide Price Until Login', 'stackless-lite-edd');
+        return __('Hide price until login', 'stackless-lite-edd');
     }
 
     public function description(): string

@@ -187,7 +187,35 @@ final class ExtraPayments
                 . ' <a href="' . esc_url($order) . '">' . esc_html__('View order', 'stackless-lite-edd') . '</a>'
                 . ' | <a href="' . esc_url($done) . '">' . esc_html__('Mark as handled', 'stackless-lite-edd') . '</a>';
         }
-        self::box(__('Payments that may need a refund', 'stackless-lite-edd'), $items, count($all));
+        /* translators: %d: number of payments */
+        $line = sprintf(_n('%d payment may need a refund.', '%d payments may need a refund.', count($all), 'stackless-lite-edd'), count($all));
+        self::box(__('Payments that may need a refund', 'stackless-lite-edd'), $items, count($all), $line);
+    }
+
+    /**
+     * Whether the money notices fold to one line here: on Stackless screens other than the Dashboard
+     * and the screens that add themselves to stackless_edd_attention_pages (Billing health). Store
+     * screens and the rest of the admin keep the full list.
+     */
+    public static function folded(?string $page = null): bool
+    {
+        $page = $page ?? \StacklessEDD\Admin\UI::page();
+        if (!\StacklessEDD\Admin\UI::isStacklessPage($page)) {
+            return false;
+        }
+        /**
+         * Stackless screens that show the full list of payments and refunds needing attention.
+         *
+         * @param string[] $pages Admin page slugs.
+         */
+        $full = (array) apply_filters('stackless_edd_attention_pages', [\StacklessEDD\Admin\SettingsPage::PARENT]);
+        return !in_array($page, $full, true);
+    }
+
+    /** Where a folded notice's "Review" goes: Billing health when it is on, else the Dashboard. */
+    public static function reviewUrl(): string
+    {
+        return (string) apply_filters('stackless_edd_attention_url', \StacklessEDD\Admin\SettingsPage::url());
     }
 
     /**
@@ -196,11 +224,16 @@ final class ExtraPayments
      * @internal
      * @param string[] $items Escaped HTML, one per row.
      * @param int      $total How many there are, the rows shown included.
+     * @param string   $line  The one-line version ("3 payments may need a refund.") shown where the notice folds.
      */
-    public static function box(string $heading, array $items, int $total): void
+    public static function box(string $heading, array $items, int $total, string $line = ''): void
     {
         // Shown on every admin screen, most of which load no Stackless stylesheet: a tinted box, 1px all round.
         echo '<style>div.notice.stackless-extra-payments{border:1px solid #e6a7a9;border-radius:2px;background:#fcf0f1;box-shadow:none}</style>';
+        if ($line !== '' && self::folded()) {
+            echo '<div class="notice edd-notice notice-error stackless-extra-payments is-compact"><p><strong>' . esc_html($line) . '</strong> <a href="' . esc_url(self::reviewUrl()) . '">' . esc_html__('Review', 'stackless-lite-edd') . '</a></p></div>';
+            return;
+        }
         // edd-notice: without it EDD hides the notice on its own screens, Orders among them.
         echo '<div class="notice edd-notice notice-error stackless-extra-payments"><p><strong>' . esc_html($heading) . '</strong></p><ul>';
         foreach ($items as $item) {

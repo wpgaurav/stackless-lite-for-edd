@@ -25,9 +25,19 @@ final class Admin
         add_action('admin_notices', [$this, 'notices']);
     }
 
+    /** The Details table tab in the download screen's Stackless box (Download page). */
     public function metaBox(): void
     {
-        add_meta_box('stackless-edd-product-details', __('Details table', 'stackless-lite-edd'), [$this, 'panel'], 'download', 'normal', 'default');
+        \StacklessEDD\Admin\DownloadTabs::add('stackless-edd-product-details', [
+            'module' => 'product_enhancements',
+            'title' => __('Details table', 'stackless-lite-edd'),
+            'group' => 'page',
+            'order' => 10,
+            'callback' => [$this, 'panel'],
+            'saved' => static function (int $downloadId): bool {
+                return Repository::get($downloadId)['show'];
+            },
+        ]);
     }
 
     public function assets(string $hook): void

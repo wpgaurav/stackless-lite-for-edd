@@ -2,6 +2,7 @@
 
 namespace StacklessEDD\Core;
 
+use StacklessEDD\Admin\Documentation;
 use StacklessEDD\Admin\Icons;
 use StacklessEDD\Admin\SettingsPage;
 
@@ -36,7 +37,7 @@ final class LiteUpgrade
         add_filter('plugin_action_links_' . plugin_basename(STACKLESS_EDD_PLUGIN_FILE), [self::class, 'actionLinks']);
     }
 
-    /** @return array<string,array{title:string,description:string,group:string,icon:string,features:string[]}> */
+    /** @return array<string,array{title:string,description:string,docs:string,group:string,icon:string,features:string[]}> */
     public static function modules(): array
     {
         if (self::$modules === null) {
@@ -166,7 +167,15 @@ final class LiteUpgrade
         $out = '<div class="stackless-panel stackless-pro-details">';
         $out .= '<div class="stackless-panel__head"><span class="stackless-card__icon">' . Icons::svg($module['icon'], 22) . '</span>';
         $out .= '<div><h2>' . esc_html($module['title']) . ' <span class="stackless-badge stackless-badge--pro">' . esc_html__('Pro', 'stackless-lite-edd') . '</span></h2>';
-        $out .= '<p>' . esc_html($module['description']) . '</p></div></div>';
+        $out .= '<p>' . esc_html($module['description']) . '</p></div>';
+        // Documentation is a text link, as in every module's settings panel; Upgrade is the one button.
+        $out .= sprintf(
+            '<p class="stackless-panel__docs">%s<a href="%s" class="stackless-docs-link" target="_blank" rel="noopener noreferrer">%s<span class="screen-reader-text"> %s</span></a></p></div>',
+            Icons::svg('book', 16),
+            esc_url(Documentation::DOCS . '/' . $module['docs'] . '/'),
+            esc_html__('Documentation', 'stackless-lite-edd'),
+            esc_html__('(opens in a new tab)', 'stackless-lite-edd')
+        );
         $out .= '<h3 class="stackless-pro-details__title">' . esc_html__('What it does', 'stackless-lite-edd') . '</h3><ul class="stackless-pro-details__features">';
         foreach ($module['features'] as $feature) {
             $out .= '<li>' . Icons::svg('check', 16) . '<span>' . esc_html($feature) . '</span></li>';

@@ -114,11 +114,27 @@ final class EventStore
         return self::CLAIMED;
     }
 
-    public static function complete(string $event_id, string $status, string $note = ''): void
+    /**
+     * Marks this request's claim finished. False when the result was not saved: the claim was
+     * never this request's, another request took it over after it went stale, or the write
+     * failed. The webhook then asks Stripe to deliver the event again instead of confirming it.
+     */
+    public static function complete(string $event_id, string $status, string $note = ''): bool
     {
         global $wpdb;
+        $claimed_at = self::$claims[$event_id] ?? null;
         unset(self::$claims[$event_id]);
-        $wpdb->update(self::table(), ['status' => substr($status, 0, 20), 'note' => substr($note, 0, 255)], ['event_id' => $event_id], ['%s', '%s'], ['%s']);
+        if ($claimed_at === null) {
+            return false;
+        }
+        $written = $wpdb->update(
+            self::table(),
+            ['status' => substr($status, 0, 20), 'note' => substr($note, 0, 255)],
+            ['event_id' => $event_id, 'status' => 'processing', 'created_at' => $claimed_at],
+            ['%s', '%s'],
+            ['%s', '%s', '%s']
+        );
+        return $written === 1;
     }
 
     /**

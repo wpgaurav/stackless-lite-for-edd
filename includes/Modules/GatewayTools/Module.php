@@ -23,12 +23,12 @@ final class Module extends BaseModule
 
     public function title(): string
     {
-        return __('Payment Gateway Tools', 'stackless-lite-edd');
+        return __('Payment gateway tools', 'stackless-lite-edd');
     }
 
     public function description(): string
     {
-        return __('Duplicate the Polar, Paddle, Dodo Payments and Creem gateways to take payments with a second account, each copy with its own keys, webhook URL, badge and orders. Marks every gateway Stackless adds with a Stackless label in EDD’s payment settings and order screens.', 'stackless-lite-edd');
+        return __('Duplicate the Polar, Paddle, Dodo Payments and Creem gateways for a second account, and label every Stackless gateway in EDD.', 'stackless-lite-edd');
     }
 
     public function group(): string

@@ -34,7 +34,7 @@ class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Saved Carts & Order Again', 'stackless-lite-edd');
+        return __('Saved carts & order again', 'stackless-lite-edd');
     }
 
     public function description(): string

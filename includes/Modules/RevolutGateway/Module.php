@@ -27,7 +27,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Take cards, Revolut Pay and the other methods switched on in your Revolut merchant account on Revolut\'s hosted page, save cards for subscriptions and renew them automatically. Refunds, payment updates and disputes sync from Revolut.', 'stackless-lite-edd');
+        return __('Take cards, Revolut Pay and other methods on Revolut\'s hosted page, save cards and renew subscriptions automatically.', 'stackless-lite-edd');
     }
 
     public function group(): string

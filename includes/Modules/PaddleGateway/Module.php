@@ -22,7 +22,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Paddle Billing as a merchant of record: an overlay checkout with sales tax and VAT handled for you, one-time orders, pay links, and subscriptions (with signup fees, free trials and one-time items in the same cart) that Paddle renews. Payments, renewals, refunds and cancellations sync both ways through signed webhooks.', 'stackless-lite-edd');
+        return __('Paddle Billing as merchant of record: overlay checkout with tax handled, one-time orders, pay links and subscriptions Paddle renews.', 'stackless-lite-edd');
     }
 
     public function group(): string

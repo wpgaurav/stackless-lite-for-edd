@@ -87,7 +87,8 @@ final class Account
             'gateway' => $gateway,
             'tokens' => Tokens::forUser(get_current_user_id()),
             'environment' => $gateway->environment(),
-            'can_add' => self::ready(),
+            // Nothing is saved at PayPal when the "Subscription renewals" setting says so.
+            'can_add' => self::ready() && $gateway->savesPaymentMethods(),
             'currency' => Amount::supported($currency) ? $currency : 'USD',
             'field' => self::FIELD,
             'add_action' => self::ADD_ACTION,
@@ -157,7 +158,7 @@ final class Account
      */
     public static function addMethodUrl($url, $gatewayId = '', $userId = 0)
     {
-        if ($gatewayId !== Gateway::ID || !self::ready()) {
+        if ($gatewayId !== Gateway::ID || !self::ready() || !Gateway::instance()->savesPaymentMethods()) {
             return $url;
         }
         return self::url();

@@ -46,6 +46,9 @@ final class Ajax
             if (!is_user_logged_in()) {
                 self::respond(new \WP_Error('stackless_edd_paypal_login', __('Log in to save a PayPal account.', 'stackless-lite-edd')));
             }
+            if (!Gateway::instance()->savesAccounts()) {
+                self::respond(new \WP_Error('stackless_edd_paypal_no_vault', __('PayPal can’t save accounts on this store right now. Try again later.', 'stackless-lite-edd')));
+            }
             $url = Account::url();
             $result = $payments->createSetupToken($url, $url);
             if (is_array($result)) {

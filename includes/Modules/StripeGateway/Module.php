@@ -33,7 +33,7 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function description(): string
     {
-        return __('Take cards, Apple Pay, Google Pay, Link and local payment methods with Stripe, save cards, and renew subscriptions automatically. Includes Stripe Managed Payments, with Stripe as merchant of record for digital downloads.', 'stackless-lite-edd');
+        return __('Take cards, Apple Pay, Google Pay, Link and local methods with Stripe, save cards and renew subscriptions. Includes Managed Payments.', 'stackless-lite-edd');
     }
 
     public function group(): string

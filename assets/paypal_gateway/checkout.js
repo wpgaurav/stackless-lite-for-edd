@@ -303,8 +303,9 @@ jQuery(function ($) {
 		if (isNaN(total)) {
 			return;
 		}
-		// Moving between "nothing to pay today" and a payment changes the PayPal flow.
-		if (el.dataset.vault === '1' && (total <= 0) !== (el.dataset.mode === 'setup')) {
+		// Moving between "nothing to pay today" and a payment changes the PayPal flow (or, when
+		// nothing is saved at PayPal, whether PayPal is offered at all).
+		if ((el.dataset.vault === '1' || el.dataset.invoice === '1') && (total <= 0) !== (el.dataset.mode === 'setup')) {
 			window.location.reload();
 			return;
 		}

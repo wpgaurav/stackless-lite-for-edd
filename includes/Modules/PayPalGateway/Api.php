@@ -315,6 +315,39 @@ class Api
         return $this->send('DELETE', 'v3/vault/payment-tokens/' . rawurlencode($vaultId), null);
     }
 
+    /** @return array|\WP_Error */
+    public function getWebhook(string $id)
+    {
+        return $this->request('GET', 'v1/notifications/webhooks/' . rawurlencode($id));
+    }
+
+    /**
+     * Replace a webhook's event list, so a webhook added for an older version receives new events.
+     *
+     * @param string[] $events
+     * @return array|\WP_Error
+     */
+    public function updateWebhookEvents(string $id, array $events)
+    {
+        return $this->request('PATCH', 'v1/notifications/webhooks/' . rawurlencode($id), [[
+            'op' => 'replace',
+            'path' => '/event_types',
+            'value' => array_map(static function (string $name): array {
+                return ['name' => $name];
+            }, array_values($events)),
+        ]]);
+    }
+
+    /**
+     * Accept liability for a dispute; PayPal refunds the buyer and closes the case.
+     *
+     * @return array|\WP_Error
+     */
+    public function acceptClaim(string $disputeId, string $note, string $requestId = '')
+    {
+        return $this->request('POST', 'v1/customer/disputes/' . rawurlencode($disputeId) . '/accept-claim', ['note' => $note], $requestId !== '' ? ['PayPal-Request-Id' => $requestId] : []);
+    }
+
     /**
      * Ask PayPal whether a webhook delivery is genuine.
      *

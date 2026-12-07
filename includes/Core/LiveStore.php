@@ -371,10 +371,16 @@ final class LiveStore
             $why = __('A filter on stackless_edd_live_store marks this site as a copy.', 'stackless-lite-edd');
         }
 
-        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Stackless paused automatic billing on this site.', 'stackless-lite-edd') . '</strong></p>';
+        // In full on the Dashboard, Billing health and outside Stackless. Other Stackless screens get
+        // one line with the details folded away, so their own content starts near the top.
+        $folded = ExtraPayments::folded($page);
+        echo '<div class="notice notice-warning stackless-live-notice' . ($folded ? ' is-compact' : '') . '">';
+        echo $folded ? '<details><summary><strong>' : '<p><strong>';
+        echo esc_html__('Stackless paused automatic billing on this site.', 'stackless-lite-edd');
+        echo $folded ? '</strong> <span class="stackless-live-notice__more">' . esc_html__('Details', 'stackless-lite-edd') . '</span></summary>' : '</strong></p>';
         echo '<p>' . esc_html($why) . ' ' . esc_html__('Saved payment methods are not charged, payments are not retried, dunning does not run and customers are not emailed here. Held renewals and reminders run as soon as this site is confirmed as the live store.', 'stackless-lite-edd') . '</p>';
         if ($state === self::STATE_FORCED_COPY) {
-            echo '</div>';
+            echo $folded ? '</details></div>' : '</div>';
             return;
         }
         echo '<p>' . esc_html__('If this is the live store, for example after moving it to a new domain, confirm it. Hosts can set STACKLESS_EDD_LIVE_STORE in wp-config.php instead.', 'stackless-lite-edd') . '</p>';
@@ -385,7 +391,7 @@ final class LiveStore
         if (!$dismissed) {
             echo '<button type="submit" name="do" value="dismiss" class="button">' . esc_html__('Keep paused and hide this notice', 'stackless-lite-edd') . '</button>';
         }
-        echo '</p></form></div>';
+        echo '</p></form>' . ($folded ? '</details>' : '') . '</div>';
     }
 
     public static function handleAdminAction(): void

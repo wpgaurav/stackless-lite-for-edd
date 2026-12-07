@@ -186,6 +186,28 @@ class Gateway extends BaseGateway implements SubscriptionGateway, SavedMethodCha
         return $this->setting('paylater_messaging', 'yes') === 'yes';
     }
 
+    /** The "Subscription renewals" setting: save PayPal accounts and cards for automatic renewals. */
+    public function savesPaymentMethods(): bool
+    {
+        return $this->setting('vault', 'yes') !== 'no';
+    }
+
+    /**
+     * Whether checkouts ask PayPal to save the payment method now: the setting is on and PayPal
+     * has not refused to save one in this environment in the last 12 hours.
+     */
+    public function savesAccounts(string $environment = ''): bool
+    {
+        return $this->savesPaymentMethods() && Vault::refusal($environment !== '' ? $environment : $this->environment()) === null;
+    }
+
+    /** Why subscriptions bought now renew by invoice (order and subscription notes). */
+    public function invoiceReason(string $environment = ''): string
+    {
+        $refusal = Vault::refusal($environment !== '' ? $environment : $this->environment());
+        return Vault::reason($this->savesPaymentMethods(), $refusal ? $refusal['issue'] : null);
+    }
+
     public function cardFieldsEnabled(): bool
     {
         return $this->setting('card_fields', self::cardFieldsDefault()) === 'yes';
@@ -268,7 +290,17 @@ class Gateway extends BaseGateway implements SubscriptionGateway, SavedMethodCha
         if ($this->clientId() === '' || !$this->api()->hasCredentials()) {
             return false;
         }
-        return Amount::supported(stackless_edd_current_currency());
+        if (!Amount::supported(stackless_edd_current_currency())) {
+            return false;
+        }
+        // A free trial (nothing to pay today) only works with a saved account.
+        return $this->savesAccounts() || !self::cartNeedsSetupOnly();
+    }
+
+    /** Nothing to pay now, and a subscription needs a saved method: a free trial. */
+    private static function cartNeedsSetupOnly(): bool
+    {
+        return function_exists('edd_get_cart_total') && (float) edd_get_cart_total() <= 0 && stackless_edd_cart_requires_saved_payment_method();
     }
 
     /** @return string[] ISO codes, read by Currency-Aware Payment Gateways. */
@@ -281,11 +313,16 @@ class Gateway extends BaseGateway implements SubscriptionGateway, SavedMethodCha
 
     public function fields(): void
     {
-        $requiresVault = stackless_edd_cart_requires_saved_payment_method();
+        $needsSaved = stackless_edd_cart_requires_saved_payment_method();
+        $saves = $this->savesAccounts();
+        $requiresVault = $needsSaved && $saves;
+        // A renewal invoice paid without saving keeps its subscription as it is: no notice.
+        $resumed = function_exists('EDD') && EDD()->session ? absint(EDD()->session->get('edd_resume_payment')) : 0;
+        $byInvoice = $needsSaved && !$saves && !Vault::keepsRenewalMode($resumed);
         $total = (float) edd_get_cart_total();
         $currency = strtoupper(stackless_edd_current_currency());
         // Apple Pay and Google Pay take one-time payments only.
-        $wallets = !$requiresVault && !stackless_edd_cart_contains_subscription() && $total > 0;
+        $wallets = !$needsSaved && !stackless_edd_cart_contains_subscription() && $total > 0;
 
         stackless_edd_get_template('paypal_gateway/payment-fields.php', [
             'gateway' => $this,
@@ -293,7 +330,9 @@ class Gateway extends BaseGateway implements SubscriptionGateway, SavedMethodCha
             'context' => 'checkout',
             'mode' => ($requiresVault && $total <= 0) ? 'setup' : 'order',
             'requires_vault' => $requiresVault,
-            'intent' => $requiresVault ? 'capture' : $this->intent(),
+            'renews_by_invoice' => $byInvoice,
+            // Subscription orders are always captured, whether or not the account is saved.
+            'intent' => $needsSaved ? 'capture' : $this->intent(),
             'currency' => $currency,
             'total' => Amount::format($total, $currency),
             'wallets' => $wallets,
@@ -367,6 +406,10 @@ class Gateway extends BaseGateway implements SubscriptionGateway, SavedMethodCha
 
     public function stackless_edd_supports(string $feature): bool
     {
+        if ($feature === 'zero_total_setup' && !$this->savesAccounts()) {
+            // Starting a free trial needs a saved account; without one, PayPal can't start it.
+            return false;
+        }
         return in_array($feature, self::STACKLESS_FEATURES, true);
     }
 

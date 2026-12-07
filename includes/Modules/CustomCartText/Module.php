@@ -34,7 +34,7 @@ final class Module extends \StacklessEDD\Core\Module
 
     public function title(): string
     {
-        return __('Custom Add to Cart Text', 'stackless-lite-edd');
+        return __('Custom add to cart text', 'stackless-lite-edd');
     }
 
     public function description(): string

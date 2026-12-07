@@ -49,7 +49,7 @@ class Module extends \StacklessEDD\Core\Module
 
     public function description(): string
     {
-        return __('Guest and account wishlists that merge on sign-in, with buttons on download pages and shop grids, a wishlist page, an account page tab, share links and move to cart.', 'stackless-lite-edd');
+        return __('Guest and account wishlists that merge on sign-in, with buttons on download pages and grids, a wishlist page and share links.', 'stackless-lite-edd');
     }
 
     public function group(): string
@@ -601,6 +601,7 @@ class Module extends \StacklessEDD\Core\Module
             return;
         }
         wp_register_script(self::HANDLE . '-block', STACKLESS_EDD_PLUGIN_URL . 'assets/wishlist/wishlist-block.js', ['wp-blocks', 'wp-element', 'wp-i18n', 'wp-block-editor'], STACKLESS_EDD_VERSION, true);
+        wp_set_script_translations(self::HANDLE . '-block', 'stackless-lite-edd', STACKLESS_EDD_PLUGIN_PATH . 'languages');
         register_block_type('stackless-edd/wishlist', [
             'api_version' => '3',
             'title' => __('Wishlist', 'stackless-lite-edd'),

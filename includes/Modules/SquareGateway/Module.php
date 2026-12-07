@@ -28,7 +28,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Take cards, Apple Pay and Google Pay with Square\'s Web Payments SDK at checkout, save cards on file, and renew subscriptions automatically. Charges in your Square location\'s currency; refunds and card updates sync through a signed webhook created for you.', 'stackless-lite-edd');
+        return __('Take cards, Apple Pay and Google Pay with Square at checkout, save cards on file and renew subscriptions automatically.', 'stackless-lite-edd');
     }
 
     public function group(): string

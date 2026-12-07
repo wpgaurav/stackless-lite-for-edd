@@ -3,8 +3,10 @@
  * Stackless Lite for EDD: what the Stackless for EDD modules do, for the locked dashboard cards and the
  * read-only details view. Static text only: no code, settings or data of those modules ships in Lite.
  *
- * Each entry, keyed by a slug: title, description, group (dashboard group), icon (assets/icons name),
- * features (short bullet list).
+ * Each entry, keyed by a slug: title and description (the module's own title() and description() in
+ * Stackless for EDD, word for word, so the names match and the translations carry over), docs (its
+ * documentation page), group (dashboard group), icon (assets/icons name), features (short bullet list).
+ * scripts/lite-tools.php check-data fails the build when a title or description drifts from Pro's.
  *
  * @package StacklessEDD
  */
@@ -14,7 +16,8 @@ defined('ABSPATH') || exit;
 return [
     'subscriptions' => [
         'title' => __('Subscriptions', 'stackless-lite-edd'),
-        'description' => __('Recurring billing on downloads and variable prices, with automatic or invoiced renewals and a customer portal.', 'stackless-lite-edd'),
+        'description' => __('Recurring billing for downloads: trials, signup fees, fixed terms, automatic or invoiced renewals, dunning, plan switching and a portal.', 'stackless-lite-edd'),
+        'docs' => 'subscriptions/subscription-products',
         'group' => 'subscriptions',
         'icon' => 'repeat',
         'features' => [
@@ -29,8 +32,9 @@ return [
         ],
     ],
     'billing-health' => [
-        'title' => __('Billing Health', 'stackless-lite-edd'),
-        'description' => __('Failed and stuck renewals, missing schedules and payment provider problems on one screen, with safe fixes.', 'stackless-lite-edd'),
+        'title' => __('Billing health', 'stackless-lite-edd'),
+        'description' => __('Failed and stuck renewals, missing schedules and payment provider problems on one screen, with safe fixes and a log of every fix.', 'stackless-lite-edd'),
+        'docs' => 'subscriptions/billing-health',
         'group' => 'subscriptions',
         'icon' => 'heart-rate-monitor',
         'features' => [
@@ -41,8 +45,9 @@ return [
         ],
     ],
     'recurring-migration' => [
-        'title' => __('EDD Recurring Migration', 'stackless-lite-edd'),
-        'description' => __('Move subscriptions from EDD Recurring Payments with their dates, prices and orders, side by side with it.', 'stackless-lite-edd'),
+        'title' => __('EDD Recurring migration', 'stackless-lite-edd'),
+        'description' => __('Move EDD Recurring subscriptions with their dates, prices and orders. Choose per payment method what moves and what stays.', 'stackless-lite-edd'),
+        'docs' => 'subscriptions/migrate-from-edd-recurring',
         'group' => 'subscriptions',
         'icon' => 'transfer-in',
         'features' => [
@@ -53,8 +58,9 @@ return [
         ],
     ],
     'subscription-save-offers' => [
-        'title' => __('Subscription Save Offers', 'stackless-lite-edd'),
-        'description' => __('Ask why customers cancel and make 1 offer that fits the reason, before the subscription ends.', 'stackless-lite-edd'),
+        'title' => __('Subscription save offers', 'stackless-lite-edd'),
+        'description' => __('Ask customers why they cancel, make 1 offer that fits, log every attempt with a save-rate report, and send a win-back email.', 'stackless-lite-edd'),
+        'docs' => 'subscriptions/save-offers',
         'group' => 'subscriptions',
         'icon' => 'heart',
         'features' => [
@@ -64,8 +70,9 @@ return [
         ],
     ],
     'on-page-checkout' => [
-        'title' => __('On-page Checkout', 'stackless-lite-edd'),
-        'description' => __('Plan cards and your checkout on any page with a block or shortcode, so buyers pay without leaving it.', 'stackless-lite-edd'),
+        'title' => __('On-page checkout', 'stackless-lite-edd'),
+        'description' => __('Plan cards and your checkout on any page with a block or shortcode, so buyers pay without leaving it. The store cart is left alone.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/on-page-checkout',
         'group' => 'checkout',
         'icon' => 'browser-check',
         'features' => [
@@ -75,8 +82,9 @@ return [
         ],
     ],
     'modal-checkout' => [
-        'title' => __('Modal Checkout', 'stackless-lite-edd'),
-        'description' => __('Buy buttons and checkout links open the checkout in a modal on the same page.', 'stackless-lite-edd'),
+        'title' => __('Modal checkout', 'stackless-lite-edd'),
+        'description' => __('Buy buttons and checkout links open the checkout in a modal on the same page, with optional payment method classes. Needs On-page checkout.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/modal-checkout',
         'group' => 'checkout',
         'icon' => 'app-window',
         'features' => [
@@ -86,8 +94,9 @@ return [
         ],
     ],
     'checkout-builder' => [
-        'title' => __('Checkout Builder', 'stackless-lite-edd'),
-        'description' => __('Ready-made checkout layouts with your colours, previewed and switched on without an editor.', 'stackless-lite-edd'),
+        'title' => __('Checkout builder', 'stackless-lite-edd'),
+        'description' => __('Five ready-made checkout layouts in your colors, previewed and switched on without an editor. Works with the block and shortcode.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/checkout-builder',
         'group' => 'checkout',
         'icon' => 'layout-columns',
         'features' => [
@@ -98,8 +107,9 @@ return [
         ],
     ],
     'order-bumps' => [
-        'title' => __('Order Bumps', 'stackless-lite-edd'),
-        'description' => __('One-click add-on offers at checkout, shown by cart rules and priced on the server.', 'stackless-lite-edd'),
+        'title' => __('Order bumps', 'stackless-lite-edd'),
+        'description' => __('One-click add-on offers at checkout, shown by cart rules, priced on the server, with take rates per bump.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/order-bumps',
         'group' => 'sales',
         'icon' => 'shopping-cart-plus',
         'features' => [
@@ -110,8 +120,9 @@ return [
         ],
     ],
     'sale-campaigns' => [
-        'title' => __('Sale Campaigns', 'stackless-lite-edd'),
-        'description' => __('Scheduled sales that start and end by themselves, with sale prices, a badge and a countdown to the real end.', 'stackless-lite-edd'),
+        'title' => __('Sale campaigns', 'stackless-lite-edd'),
+        'description' => __('Schedule sales that start and end by themselves, with a badge, a countdown and regular prices back on time.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/sale-campaigns',
         'group' => 'sales',
         'icon' => 'tag',
         'features' => [
@@ -122,8 +133,9 @@ return [
         ],
     ],
     'cart-goals' => [
-        'title' => __('Cart Goals', 'stackless-lite-edd'),
-        'description' => __('A progress bar toward spend goals at checkout and in the cart widget, with a discount granted automatically.', 'stackless-lite-edd'),
+        'title' => __('Cart goals', 'stackless-lite-edd'),
+        'description' => __('A progress bar toward up to 3 spend goals in the cart and at checkout, with a discount added when the cart reaches one.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/cart-goals',
         'group' => 'checkout',
         'icon' => 'tag-starred',
         'features' => [
@@ -133,8 +145,9 @@ return [
         ],
     ],
     'custom-invoices' => [
-        'title' => __('Custom Invoices', 'stackless-lite-edd'),
-        'description' => __('Invoice customers for downloads or custom items with a branded, printable invoice and a secure pay link.', 'stackless-lite-edd'),
+        'title' => __('Custom invoices', 'stackless-lite-edd'),
+        'description' => __('Invoice customers for downloads or custom items with a printable invoice and a pay link. Recurring invoices, deposits and reminders.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/custom-invoices',
         'group' => 'sales',
         'icon' => 'file-invoice',
         'features' => [
@@ -146,8 +159,9 @@ return [
         ],
     ],
     'request-quotes' => [
-        'title' => __('Request a Quote', 'stackless-lite-edd'),
-        'description' => __('Let customers ask for a quote from any page or download, and reply with a proposal they accept online.', 'stackless-lite-edd'),
+        'title' => __('Request a quote', 'stackless-lite-edd'),
+        'description' => __('Customers ask for a quote from any page or download. Reply with a proposal they accept online, which issues the invoice to pay.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/request-a-quote',
         'group' => 'sales',
         'icon' => 'message-2-dollar',
         'features' => [
@@ -158,8 +172,9 @@ return [
         ],
     ],
     'coupon-affiliates' => [
-        'title' => __('Coupon Affiliates', 'stackless-lite-edd'),
-        'description' => __('Customers and partners earn a commission on every paid order that uses their discount code.', 'stackless-lite-edd'),
+        'title' => __('Coupon affiliates', 'stackless-lite-edd'),
+        'description' => __('Customers and partners earn commission on paid orders that use their discount code, with a refund hold, reversals and payouts.', 'stackless-lite-edd'),
+        'docs' => 'store-tools/coupon-affiliates',
         'group' => 'sales',
         'icon' => 'tag',
         'features' => [
@@ -170,8 +185,9 @@ return [
         ],
     ],
     'multi-currency' => [
-        'title' => __('Multi-Currency Checkout', 'stackless-lite-edd'),
-        'description' => __('One settlement currency per cart and order, with exact prices per currency.', 'stackless-lite-edd'),
+        'title' => __('Multi-currency checkout', 'stackless-lite-edd'),
+        'description' => __('Sell in several currencies: one currency per cart and order, fixed prices per download, live or manual exchange rates and rounding.', 'stackless-lite-edd'),
+        'docs' => 'multi-currency/multi-currency',
         'group' => 'currency',
         'icon' => 'world',
         'features' => [
@@ -182,8 +198,9 @@ return [
         ],
     ],
     'currency-selector' => [
-        'title' => __('Storefront Currency Selector', 'stackless-lite-edd'),
-        'description' => __('Let shoppers pick their currency with a shortcode, a block, or a selector at checkout.', 'stackless-lite-edd'),
+        'title' => __('Storefront currency selector', 'stackless-lite-edd'),
+        'description' => __('Let shoppers pick their currency with a shortcode, a block or a selector at checkout. Switching reprices the cart on the server.', 'stackless-lite-edd'),
+        'docs' => 'multi-currency/currency-selector',
         'group' => 'currency',
         'icon' => 'currency-dollar',
         'features' => [
@@ -193,8 +210,9 @@ return [
         ],
     ],
     'currency-gateways' => [
-        'title' => __('Currency-Aware Payment Gateways', 'stackless-lite-edd'),
-        'description' => __('Choose which payment gateways handle each currency and which one is shown first.', 'stackless-lite-edd'),
+        'title' => __('Currency-aware payment gateways', 'stackless-lite-edd'),
+        'description' => __('Choose which payment gateways handle each currency and which shows first. Gateways that can\'t take a currency are removed.', 'stackless-lite-edd'),
+        'docs' => 'multi-currency/currency-gateways',
         'group' => 'currency',
         'icon' => 'arrows-exchange',
         'features' => [
@@ -203,8 +221,9 @@ return [
         ],
     ],
     'software-licensing' => [
-        'title' => __('Software Licensing', 'stackless-lite-edd'),
+        'title' => __('Software licensing', 'stackless-lite-edd'),
         'description' => __('Sell plugins and themes with license keys, site activation limits, a license API and automatic updates from your store.', 'stackless-lite-edd'),
+        'docs' => 'software-and-access/software-licensing',
         'group' => 'access',
         'icon' => 'key',
         'features' => [
@@ -216,8 +235,9 @@ return [
         ],
     ],
     'page-access' => [
-        'title' => __('Page Access', 'stackless-lite-edd'),
-        'description' => __('Unlock chosen pages for customers who buy a download.', 'stackless-lite-edd'),
+        'title' => __('Page access', 'stackless-lite-edd'),
+        'description' => __('Unlock chosen pages for customers who buy a download. Private pages stay hidden from everyone else; subscribers keep access while active.', 'stackless-lite-edd'),
+        'docs' => 'software-and-access/page-access',
         'group' => 'access',
         'icon' => 'lock',
         'features' => [
@@ -228,8 +248,9 @@ return [
         ],
     ],
     'purchase-rules' => [
-        'title' => __('Purchase Rules', 'stackless-lite-edd'),
-        'description' => __('Choose who can buy a download, and from which countries.', 'stackless-lite-edd'),
+        'title' => __('Purchase rules', 'stackless-lite-edd'),
+        'description' => __('Limit who can buy a download by role, tag, earlier purchases or once per customer, and limit downloads to chosen countries.', 'stackless-lite-edd'),
+        'docs' => 'software-and-access/purchase-rules',
         'group' => 'access',
         'icon' => 'shield-lock',
         'features' => [
@@ -240,8 +261,9 @@ return [
         ],
     ],
     'product-feed' => [
-        'title' => __('Google Product Feed', 'stackless-lite-edd'),
-        'description' => __('A Google Merchant Center feed of your downloads for free listings and Shopping ads, rebuilt when downloads change.', 'stackless-lite-edd'),
+        'title' => __('Product feeds', 'stackless-lite-edd'),
+        'description' => __('Google Merchant Center and ChatGPT product feeds of your downloads, rebuilt when they change, with the reason for each left out.', 'stackless-lite-edd'),
+        'docs' => 'catalog/google-product-feed',
         'group' => 'catalog',
         'icon' => 'rss',
         'features' => [
@@ -249,11 +271,13 @@ return [
             __('Rebuilt a few minutes after downloads change, and once a day', 'stackless-lite-edd'),
             __('Leaves out what Google does not allow, and shows each left-out download with the reason', 'stackless-lite-edd'),
             __('Google category mapping per download category, with ebooks kept out of Shopping ads', 'stackless-lite-edd'),
+            __('A ChatGPT product feed built from the same downloads, for ChatGPT\'s merchant portal', 'stackless-lite-edd'),
         ],
     ],
     'frequently-bought-together' => [
-        'title' => __('Frequently Bought Together', 'stackless-lite-edd'),
-        'description' => __('The download with up to 3 companions, a combined total and one button that adds the checked items.', 'stackless-lite-edd'),
+        'title' => __('Frequently bought together', 'stackless-lite-edd'),
+        'description' => __('Show the download being viewed with up to 3 companions, a combined total and one button that adds the checked items.', 'stackless-lite-edd'),
+        'docs' => 'catalog/frequently-bought-together',
         'group' => 'catalog',
         'icon' => 'shopping-cart-plus',
         'features' => [
@@ -262,9 +286,36 @@ return [
             __('Automatic placement on the download page, a block and a shortcode', 'stackless-lite-edd'),
         ],
     ],
+    'wholesale-pricing' => [
+        'title' => __('Wholesale pricing', 'stackless-lite-edd'),
+        'description' => __('Role prices and quantity breaks per download, price option, category or store-wide, priced on the server and shown as a tier table.', 'stackless-lite-edd'),
+        'docs' => 'catalog/wholesale-pricing',
+        'group' => 'catalog',
+        'icon' => 'building-warehouse',
+        'features' => [
+            __('Role prices and quantity breaks per download, price option or category', 'stackless-lite-edd'),
+            __('A store-wide discount per wholesale role', 'stackless-lite-edd'),
+            __('A tier table on the download page', 'stackless-lite-edd'),
+            __('Priced on the server, in every currency Multi-Currency sells in', 'stackless-lite-edd'),
+        ],
+    ],
+    'quick-download' => [
+        'title' => __('Quick Download', 'stackless-lite-edd'),
+        'description' => __('Free downloads download without a cart or checkout, with an optional form first. Listed under Download leads.', 'stackless-lite-edd'),
+        'docs' => 'store-tools/quick-download',
+        'group' => 'store',
+        'icon' => 'file-download',
+        'features' => [
+            __('Ask for name, email or mobile number in a popup or on a download page, with a Skip link', 'stackless-lite-edd'),
+            __('Short-lived signed links through EDD\'s own file delivery', 'stackless-lite-edd'),
+            __('A leads screen with CSV export; leads never become customers or orders', 'stackless-lite-edd'),
+            __('FluentCRM lists, tags and automation triggers, with double opt-in', 'stackless-lite-edd'),
+        ],
+    ],
     'product-addons' => [
-        'title' => __('Fields & Paid Add-ons', 'stackless-lite-edd'),
-        'description' => __('Download add-ons with their own prices, and collapsible checkout fields with optional fees.', 'stackless-lite-edd'),
+        'title' => __('Fields & paid add-ons', 'stackless-lite-edd'),
+        'description' => __('Download add-ons (checkbox, dropdown, text, number) with per-item or one-off prices, and collapsible checkout fields with optional fees.', 'stackless-lite-edd'),
+        'docs' => 'store-tools/product-addons',
         'group' => 'store',
         'icon' => 'puzzle',
         'features' => [
@@ -275,7 +326,8 @@ return [
     ],
     'edd-redesign' => [
         'title' => __('EDD Redesign', 'stackless-lite-edd'),
-        'description' => __('Give the Easy Digital Downloads admin a clean, modern look. Nothing changes on your storefront.', 'stackless-lite-edd'),
+        'description' => __('Give the Easy Digital Downloads admin a clean, modern look in the same design as Stackless. Your storefront stays as it is.', 'stackless-lite-edd'),
+        'docs' => 'store-tools/edd-redesign',
         'group' => 'admin',
         'icon' => 'palette',
         'features' => [
@@ -286,7 +338,8 @@ return [
     ],
     'fluent-crm' => [
         'title' => __('FluentCRM', 'stackless-lite-edd'),
-        'description' => __('Connects Stackless to FluentCRM for subscriptions, renewals, licenses, invoices and quotes.', 'stackless-lite-edd'),
+        'description' => __('Connect Stackless to FluentCRM: triggers, tags and lists for subscriptions, licenses, invoices and quotes, plus email smart codes.', 'stackless-lite-edd'),
+        'docs' => 'integrations/fluentcrm',
         'group' => 'admin',
         'icon' => 'mail',
         'features' => [
@@ -298,7 +351,8 @@ return [
     ],
     'developer-api' => [
         'title' => __('Webhooks and REST API', 'stackless-lite-edd'),
-        'description' => __('Connect Stackless to Zapier, Make, n8n or your own code.', 'stackless-lite-edd'),
+        'description' => __('Connect Stackless to Zapier, Make, n8n or your own code with order, subscription and license webhooks and a subscriptions REST API.', 'stackless-lite-edd'),
+        'docs' => 'developer-reference/rest-api',
         'group' => 'admin',
         'icon' => 'code',
         'features' => [
@@ -308,8 +362,9 @@ return [
         ],
     ],
     'ai-agents' => [
-        'title' => __('AI Agents', 'stackless-lite-edd'),
-        'description' => __('Let AI agents such as Claude, ChatGPT and Cursor run your store through the free Site Agent plugin.', 'stackless-lite-edd'),
+        'title' => __('AI agents', 'stackless-lite-edd'),
+        'description' => __('Let AI agents like Claude, ChatGPT and Cursor run your store through Site Agent, asking you before anything reaches a customer.', 'stackless-lite-edd'),
+        'docs' => 'integrations/ai-agents',
         'group' => 'admin',
         'icon' => 'sparkles',
         'features' => [
@@ -320,8 +375,9 @@ return [
         ],
     ],
     'post-purchase' => [
-        'title' => __('Post-purchase Offers', 'stackless-lite-edd'),
-        'description' => __('A one-click offer on the receipt page, charged to the saved payment method or paid through a payment link.', 'stackless-lite-edd'),
+        'title' => __('Post-purchase offers', 'stackless-lite-edd'),
+        'description' => __('A one-click offer on the receipt page, charged to the payment method saved with the order, or a payment link when there is none.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/post-purchase-offers',
         'group' => 'sales',
         'icon' => 'hand-click',
         'features' => [
@@ -332,8 +388,9 @@ return [
         ],
     ],
     'checkout-recovery' => [
-        'title' => __('Checkout Recovery', 'stackless-lite-edd'),
-        'description' => __('Emails that bring shoppers back to a checkout they left, with their cart restored.', 'stackless-lite-edd'),
+        'title' => __('Checkout recovery', 'stackless-lite-edd'),
+        'description' => __('Emails shoppers who leave checkout, with a signed link that refills their cart, an optional discount code and recovered revenue reports.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/checkout-recovery',
         'group' => 'checkout',
         'icon' => 'mail-forward',
         'features' => [
@@ -344,8 +401,9 @@ return [
         ],
     ],
     'vat-numbers' => [
-        'title' => __('VAT Numbers', 'stackless-lite-edd'),
+        'title' => __('VAT numbers', 'stackless-lite-edd'),
         'description' => __('A VAT number field at checkout, checked with VIES, with the EU reverse charge for valid business buyers and the proof saved on the order.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/vat-numbers',
         'group' => 'checkout',
         'icon' => 'file-certificate',
         'features' => [
@@ -358,8 +416,9 @@ return [
         ],
     ],
     'gift-cards' => [
-        'title' => __('Gift Cards and Store Credit', 'stackless-lite-edd'),
-        'description' => __('Sell gift cards that email a code, keep store credit per customer with a ledger, and refund to store credit.', 'stackless-lite-edd'),
+        'title' => __('Gift cards and store credit', 'stackless-lite-edd'),
+        'description' => __('Sell gift cards that email a code, keep store credit with a full ledger, redeem partial balances and refund to store credit.', 'stackless-lite-edd'),
+        'docs' => 'checkout-and-sales/gift-cards-and-store-credit',
         'group' => 'sales',
         'icon' => 'gift-card',
         'features' => [

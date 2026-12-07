@@ -283,9 +283,17 @@ final class Catalog
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
     }
 
+    /** The Polar products tab in the download screen's Stackless box (Selling). */
     public static function addMetaBox(): void
     {
-        add_meta_box('stackless-edd-polar-products', __('Polar products', 'stackless-lite-edd'), [self::class, 'renderMetaBox'], 'download', 'normal', 'low');
+        \StacklessEDD\Admin\DownloadTabs::add('stackless-edd-polar-products', [
+            'module' => 'polar_gateway',
+            'title' => __('Polar products', 'stackless-lite-edd'),
+            'group' => 'selling',
+            'order' => 70,
+            'callback' => [self::class, 'renderMetaBox'],
+            'meta' => [self::META_PREFIX . '*'],
+        ]);
     }
 
     /** @param mixed $hook */

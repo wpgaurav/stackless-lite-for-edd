@@ -5,7 +5,7 @@ namespace StacklessEDD\Modules\ExtraEnhancements;
 defined('ABSPATH') || exit;
 
 /**
- * Per-download checkout options, set in the Checkout box on each download: which payment methods
+ * Per-download checkout options, set in the Checkout tab on each download: which payment methods
  * may sell the download, and a link buyers go to after paying (any page on this site or another
  * website) instead of EDD's purchase confirmation page.
  *
@@ -202,9 +202,18 @@ final class ProductCheckout
         return $list;
     }
 
+    /** The Checkout tab in the download screen's Stackless box (Selling). */
     public function metaBox(): void
     {
-        add_meta_box('stackless-edd-checkout-options', __('Checkout', 'stackless-lite-edd'), [$this, 'panel'], 'download', 'side', 'default');
+        \StacklessEDD\Admin\DownloadTabs::add('stackless-edd-checkout-options', [
+            'module' => 'extra_enhancements',
+            'title' => __('Checkout', 'stackless-lite-edd'),
+            'group' => 'selling',
+            'order' => 10,
+            'icon' => 'credit-card',
+            'callback' => [$this, 'panel'],
+            'meta' => [self::METHODS_META, self::THANK_YOU_META],
+        ]);
     }
 
     /** @param \WP_Post $post */
