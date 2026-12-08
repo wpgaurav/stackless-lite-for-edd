@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for EDD 2.4.0\n"
+"Project-Id-Version: Stackless Lite for EDD 2.5.0\n"
 "Report-Msgid-Bugs-To: https://gauravtiwari.org/support/\n"
-"POT-Creation-Date: 2026-12-07T16:46:24+00:00\n"
+"POT-Creation-Date: 2026-12-08T04:05:57+00:00\n"
 "PO-Revision-Date: 2026-12-07 12:00+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: Spanish (Spain)\n"
@@ -138,7 +138,7 @@ msgstr "Texto del botón"
 msgid "Renames the purchase button for this download only."
 msgstr "Cambia el nombre del botón de compra solo para esta descarga."
 
-#: includes/Admin/Documentation.php:191 includes/Admin/SettingsPage.php:258
+#: includes/Admin/Documentation.php:191 includes/Admin/SettingsPage.php:267
 #: includes/Modules/AirwallexGateway/Module.php:137
 #: includes/Modules/BraintreeGateway/Gateway.php:159
 #: includes/Modules/ExtraEnhancements/Module.php:65
@@ -245,7 +245,7 @@ msgstr "Ayuda: %s"
 msgid "Help"
 msgstr "Ayuda"
 
-#: includes/Admin/Documentation.php:302 includes/Admin/SettingsPage.php:91
+#: includes/Admin/Documentation.php:302 includes/Admin/SettingsPage.php:100
 #: includes/Admin/UI.php:293 includes/Admin/UI.php:376
 #: includes/Admin/UI.php:384 includes/Core/LiteUpgrade.php:92
 #: includes/Core/LiteUpgrade.php:134 includes/Core/LiteUpgrade.php:177
@@ -275,9 +275,9 @@ msgstr "Página de la descarga"
 msgid "More"
 msgstr "Más"
 
-#: includes/Admin/DownloadTabs.php:227 includes/Admin/SettingsPage.php:101
-#: includes/Admin/SettingsPage.php:102 includes/Admin/SettingsPage.php:109
-#: includes/Admin/SettingsPage.php:311 includes/Admin/UI.php:364
+#: includes/Admin/DownloadTabs.php:227 includes/Admin/SettingsPage.php:110
+#: includes/Admin/SettingsPage.php:111 includes/Admin/SettingsPage.php:118
+#: includes/Admin/SettingsPage.php:320 includes/Admin/UI.php:364
 #: includes/Modules/GatewayTools/Module.php:86
 msgid "Stackless"
 msgstr "Stackless"
@@ -286,126 +286,126 @@ msgstr "Stackless"
 msgid "(has settings)"
 msgstr "(tiene ajustes)"
 
-#: includes/Admin/SettingsPage.php:83 includes/Admin/SettingsPage.php:465
-#: includes/Admin/SettingsPage.php:466 includes/Admin/SettingsPage.php:468
+#: includes/Admin/SettingsPage.php:92 includes/Admin/SettingsPage.php:474
+#: includes/Admin/SettingsPage.php:475 includes/Admin/SettingsPage.php:477
 msgid "Modules"
 msgstr "Módulos"
 
-#: includes/Admin/SettingsPage.php:91
+#: includes/Admin/SettingsPage.php:100
 msgid "Changelog"
 msgstr "Registro de cambios"
 
-#: includes/Admin/SettingsPage.php:109 includes/Admin/UI.php:347
+#: includes/Admin/SettingsPage.php:118 includes/Admin/UI.php:347
 msgid "Dashboard"
 msgstr "Panel"
 
-#: includes/Admin/SettingsPage.php:120 includes/Admin/SettingsPage.php:395
-#: includes/Admin/SettingsPage.php:435 includes/Admin/UI.php:275
+#: includes/Admin/SettingsPage.php:129 includes/Admin/SettingsPage.php:404
+#: includes/Admin/SettingsPage.php:444 includes/Admin/UI.php:275
 #: includes/Admin/UI.php:348
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/Admin/SettingsPage.php:122 includes/Admin/SettingsPage.php:577
+#: includes/Admin/SettingsPage.php:131 includes/Admin/SettingsPage.php:599
 #: includes/Admin/UI.php:351 includes/Modules/ServiceProducts/Module.php:61
 msgid "Emails"
 msgstr "Correos"
 
-#: includes/Admin/SettingsPage.php:125 includes/Admin/SettingsPage.php:514
+#: includes/Admin/SettingsPage.php:134 includes/Admin/SettingsPage.php:523
 #: includes/Admin/UI.php:354 includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr "Licencia"
 
-#: includes/Admin/SettingsPage.php:156 includes/Admin/SettingsPage.php:319
-#: includes/Admin/SettingsPage.php:608
+#: includes/Admin/SettingsPage.php:165 includes/Admin/SettingsPage.php:328
+#: includes/Admin/SettingsPage.php:641
 msgid "On"
 msgstr "Activado"
 
-#: includes/Admin/SettingsPage.php:157 includes/Admin/SettingsPage.php:319
-#: includes/Admin/SettingsPage.php:608
+#: includes/Admin/SettingsPage.php:166 includes/Admin/SettingsPage.php:328
+#: includes/Admin/SettingsPage.php:641
 #: includes/Modules/BraintreeGateway/Gateway.php:170
 msgid "Off"
 msgstr "Desactivado"
 
-#: includes/Admin/SettingsPage.php:158
+#: includes/Admin/SettingsPage.php:167
 msgid "Could not save. Reload and try again."
 msgstr "No se pudo guardar. Recarga e inténtalo de nuevo."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:160
+#: includes/Admin/SettingsPage.php:169
 #, php-format
 msgid "%s is on."
 msgstr "%s está activado."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:162
+#: includes/Admin/SettingsPage.php:171
 #, php-format
 msgid "%s is off."
 msgstr "%s está desactivado."
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:164 includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:173 includes/Admin/SettingsPage.php:334
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr "%1$d de %2$d activados"
 
-#: includes/Admin/SettingsPage.php:165 includes/Admin/UI.php:437
+#: includes/Admin/SettingsPage.php:174 includes/Admin/UI.php:437
 msgid "Copied"
 msgstr "Copiado"
 
-#: includes/Admin/SettingsPage.php:176
+#: includes/Admin/SettingsPage.php:185
 msgid "You are not allowed to change modules."
 msgstr "No tienes permiso para cambiar los módulos."
 
-#: includes/Admin/SettingsPage.php:181
+#: includes/Admin/SettingsPage.php:190
 msgid "Unknown module."
 msgstr "Módulo desconocido."
 
 #. translators: %s: comma-separated module names
-#: includes/Admin/SettingsPage.php:226
+#: includes/Admin/SettingsPage.php:235
 #, php-format
 msgid "Also switched on %s, which this module needs."
 msgstr "También se activó %s, que este módulo necesita."
 
-#: includes/Admin/SettingsPage.php:256 includes/Core/lite-pro-modules.php:18
+#: includes/Admin/SettingsPage.php:265 includes/Core/lite-pro-modules.php:18
 #: includes/Modules/RazorpayGateway/Module.php:140
 msgid "Subscriptions"
 msgstr "Suscripciones"
 
-#: includes/Admin/SettingsPage.php:257
+#: includes/Admin/SettingsPage.php:266
 #: includes/Modules/PayPalGateway/Module.php:141
 msgid "Payments"
 msgstr "Pagos"
 
-#: includes/Admin/SettingsPage.php:259
+#: includes/Admin/SettingsPage.php:268
 msgid "Sales & invoices"
 msgstr "Ventas y facturas"
 
-#: includes/Admin/SettingsPage.php:260
+#: includes/Admin/SettingsPage.php:269
 msgid "Currency"
 msgstr "Moneda"
 
-#: includes/Admin/SettingsPage.php:261
+#: includes/Admin/SettingsPage.php:270
 msgid "Access & licensing"
 msgstr "Acceso y licencias"
 
-#: includes/Admin/SettingsPage.php:262
+#: includes/Admin/SettingsPage.php:271
 msgid "Catalog"
 msgstr "Catálogo"
 
-#: includes/Admin/SettingsPage.php:263
+#: includes/Admin/SettingsPage.php:272
 msgid "Store tools"
 msgstr "Herramientas de la tienda"
 
-#: includes/Admin/SettingsPage.php:264
+#: includes/Admin/SettingsPage.php:273
 #: includes/Modules/EddOptimizer/Module.php:54
 msgid "Admin"
 msgstr "Administración"
 
-#: includes/Admin/SettingsPage.php:291
+#: includes/Admin/SettingsPage.php:300
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: includes/Admin/SettingsPage.php:311
+#: includes/Admin/SettingsPage.php:320
 msgid ""
 "You don't need any other add-ons for Easy Digital Downloads. Switch on only "
 "what you use; switched-off modules load no code."
@@ -413,68 +413,68 @@ msgstr ""
 "No necesitas ningún otro complemento para Easy Digital Downloads. Activa "
 "solo lo que uses; los módulos desactivados no cargan código."
 
-#: includes/Admin/SettingsPage.php:315 includes/Admin/SettingsPage.php:316
+#: includes/Admin/SettingsPage.php:324 includes/Admin/SettingsPage.php:325
 msgid "Search modules"
 msgstr "Buscar módulos"
 
-#: includes/Admin/SettingsPage.php:317
+#: includes/Admin/SettingsPage.php:326
 msgid "Filter modules"
 msgstr "Filtrar módulos"
 
-#: includes/Admin/SettingsPage.php:319
+#: includes/Admin/SettingsPage.php:328
 msgid "All"
 msgstr "Todos"
 
-#: includes/Admin/SettingsPage.php:345
+#: includes/Admin/SettingsPage.php:354
 msgid "No modules match your search."
 msgstr "Ningún módulo coincide con tu búsqueda."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:372
+#: includes/Admin/SettingsPage.php:381
 #, php-format
 msgid "Enable %s"
 msgstr "Activar %s"
 
-#: includes/Admin/SettingsPage.php:380 includes/Admin/UI.php:383
+#: includes/Admin/SettingsPage.php:389 includes/Admin/UI.php:383
 msgid "Docs"
 msgstr "Documentación"
 
-#: includes/Admin/SettingsPage.php:388
+#: includes/Admin/SettingsPage.php:397
 #: includes/Modules/PayPalGateway/Disputes.php:112
 msgid "Open"
 msgstr "Abrir"
 
-#: includes/Admin/SettingsPage.php:435
+#: includes/Admin/SettingsPage.php:444
 msgid "Configure the modules you have switched on."
 msgstr "Configura los módulos que has activado."
 
-#: includes/Admin/SettingsPage.php:439
+#: includes/Admin/SettingsPage.php:448
 msgid "No settings yet"
 msgstr "Aún no hay ajustes"
 
-#: includes/Admin/SettingsPage.php:439 includes/Admin/SettingsPage.php:474
+#: includes/Admin/SettingsPage.php:448 includes/Admin/SettingsPage.php:483
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr "Activa un módulo desde el panel para configurarlo aquí."
 
-#: includes/Admin/SettingsPage.php:439 includes/Admin/SettingsPage.php:594
+#: includes/Admin/SettingsPage.php:448 includes/Admin/SettingsPage.php:616
 msgid "Open Dashboard"
 msgstr "Abrir el panel"
 
-#: includes/Admin/SettingsPage.php:476
+#: includes/Admin/SettingsPage.php:485
 msgid "That module is switched off or has no settings."
 msgstr "Ese módulo está desactivado o no tiene ajustes."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:488
+#: includes/Admin/SettingsPage.php:497
 #, php-format
 msgid "How to set up %s"
 msgstr "Cómo configurar %s"
 
-#: includes/Admin/SettingsPage.php:502 includes/Admin/SettingsPage.php:588
+#: includes/Admin/SettingsPage.php:511 includes/Admin/SettingsPage.php:610
 msgid "Save changes"
 msgstr "Guardar cambios"
 
-#: includes/Admin/SettingsPage.php:514
+#: includes/Admin/SettingsPage.php:523
 msgid ""
 "Activate your license for automatic updates and support. Every feature works "
 "without it."
@@ -482,26 +482,26 @@ msgstr ""
 "Activa tu licencia para recibir actualizaciones automáticas y soporte. Todas "
 "las funciones operan sin ella."
 
-#: includes/Admin/SettingsPage.php:529
+#: includes/Admin/SettingsPage.php:538
 msgid ""
 "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 "Activa el módulo Licencia y actualizaciones en el Panel para gestionar tu "
 "licencia."
 
-#: includes/Admin/SettingsPage.php:543
+#: includes/Admin/SettingsPage.php:552
 msgid "Enable"
 msgstr "Activar"
 
-#: includes/Admin/SettingsPage.php:543
+#: includes/Admin/SettingsPage.php:552
 msgid "Send this email"
 msgstr "Enviar este correo"
 
-#: includes/Admin/SettingsPage.php:546
+#: includes/Admin/SettingsPage.php:555
 msgid "Recipients"
 msgstr "Destinatarios"
 
-#: includes/Admin/SettingsPage.php:546
+#: includes/Admin/SettingsPage.php:555
 msgid ""
 "Comma-separated. Empty uses the admin notification emails from Downloads → "
 "Settings → Emails."
@@ -510,23 +510,23 @@ msgstr ""
 "administrador de Descargas → Ajustes → Correos."
 
 #. translators: %s: list of placeholders
-#: includes/Admin/SettingsPage.php:549
+#: includes/Admin/SettingsPage.php:560
 #, php-format
 msgid "Leave empty for the default. Placeholders: %s"
 msgstr "Déjalo vacío para usar el valor predeterminado. Marcadores: %s"
 
-#: includes/Admin/SettingsPage.php:550
+#: includes/Admin/SettingsPage.php:561
 msgid "Subject"
 msgstr "Asunto"
 
-#: includes/Admin/SettingsPage.php:551
+#: includes/Admin/SettingsPage.php:562
 #: includes/Modules/CheckoutEnhancements/Admin.php:58
 #: includes/Modules/PayWhatYouLike/Module.php:56
 #: includes/Modules/ServiceProducts/Module.php:51
 msgid "Heading"
 msgstr "Encabezado"
 
-#: includes/Admin/SettingsPage.php:577
+#: includes/Admin/SettingsPage.php:599
 msgid ""
 "Every email the modules you switched on can send. They use your EDD email "
 "template."
@@ -534,15 +534,15 @@ msgstr ""
 "Todos los correos que pueden enviar los módulos que has activado. Usan tu "
 "plantilla de correo de EDD."
 
-#: includes/Admin/SettingsPage.php:582
+#: includes/Admin/SettingsPage.php:604
 msgid "All emails"
 msgstr "Todos los correos"
 
-#: includes/Admin/SettingsPage.php:594
+#: includes/Admin/SettingsPage.php:616
 msgid "No emails yet"
 msgstr "Aún no hay correos"
 
-#: includes/Admin/SettingsPage.php:594
+#: includes/Admin/SettingsPage.php:616
 msgid ""
 "Switch on a module that sends email (Subscriptions, Software Licensing, "
 "Invoices, Quotes) to manage its emails here."
@@ -550,25 +550,25 @@ msgstr ""
 "Activa un módulo que envíe correos (Suscripciones, Licencias de software, "
 "Facturas, Presupuestos) para gestionar aquí sus correos."
 
-#: includes/Admin/SettingsPage.php:599
+#: includes/Admin/SettingsPage.php:632
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: includes/Admin/SettingsPage.php:599
+#: includes/Admin/SettingsPage.php:632
 msgid "Module"
 msgstr "Módulo"
 
-#: includes/Admin/SettingsPage.php:599
+#: includes/Admin/SettingsPage.php:632
 msgid "Recipient"
 msgstr "Destinatario"
 
-#: includes/Admin/SettingsPage.php:599
+#: includes/Admin/SettingsPage.php:632
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:39
 #: includes/Modules/StripeGateway/Admin.php:213
 msgid "Status"
 msgstr "Estado"
 
-#: includes/Admin/SettingsPage.php:599
+#: includes/Admin/SettingsPage.php:632
 #: templates/airwallex_gateway/payment-methods.php:50
 #: templates/braintree_gateway/payment-methods.php:70
 #: templates/mollie_gateway/payment-methods.php:62
@@ -579,11 +579,11 @@ msgstr "Estado"
 msgid "Actions"
 msgstr "Acciones"
 
-#: includes/Admin/SettingsPage.php:607
+#: includes/Admin/SettingsPage.php:640
 msgid "Customer"
 msgstr "Cliente"
 
-#: includes/Admin/SettingsPage.php:609
+#: includes/Admin/SettingsPage.php:642
 #: includes/Modules/GatewayTools/Module.php:173
 msgid "Manage"
 msgstr "Gestionar"
@@ -4543,7 +4543,7 @@ msgstr ""
 "cualquier otro lugar donde se muestre un botón Comprar"
 
 #: includes/Modules/BuyLinks/Module.php:73
-#: includes/Modules/BuyLinks/Module.php:279
+#: includes/Modules/BuyLinks/Module.php:282
 msgid "Buy now"
 msgstr "Comprar ahora"
 
@@ -4568,13 +4568,13 @@ msgstr "Este enlace de compra ha caducado. Pide a la tienda uno nuevo."
 msgid "This buy link does not include any products."
 msgstr "Este enlace de compra no incluye ningún producto."
 
-#: includes/Modules/BuyLinks/Module.php:199
+#: includes/Modules/BuyLinks/Module.php:202
 msgid "Some products in this link could not be read and were skipped."
 msgstr "Algunos productos de este enlace no se pudieron leer y se omitieron."
 
 #. translators: %d: download ID
-#: includes/Modules/BuyLinks/Module.php:242
-#: includes/Modules/BuyLinks/Module.php:251
+#: includes/Modules/BuyLinks/Module.php:245
+#: includes/Modules/BuyLinks/Module.php:254
 #, php-format
 msgid "Product #%d from this link is not available."
 msgstr "El producto n.º %d de este enlace no está disponible."

@@ -13,7 +13,8 @@ defined('ABSPATH') || exit;
  *  Stackless → Dashboard   module cards with instant on/off switches, search and filters
  *            → (module screens: Subscriptions, Invoices, Licenses… register under PARENT)
  *            → Settings    grouped sidebar of enabled modules, same fields as Stackless for WooCommerce
- *            → Emails      every Stackless email: on/off, subject, heading
+ *            → Emails      the designed customer emails (EmailTemplates, when the build has it) and
+ *                          every other Stackless email: on/off, subject, heading
  *            → License     plugin license + updates
  */
 final class SettingsPage
@@ -26,6 +27,9 @@ final class SettingsPage
     public const EMAILS = 'stackless-edd-emails';
     public const CAP = 'manage_shop_settings';
     private const LICENSE_MODULE = '';
+
+    /** The email template editor (Admin\EmailTemplates), not in every build. */
+    private const EMAIL_TEMPLATES = 'StacklessEDD\\Admin\\EmailTemplates';
 
     /** @var ModuleRegistry */
     private $modules;
@@ -79,6 +83,11 @@ final class SettingsPage
         UI::register();
         Toast::register();
         Documentation::register();
+        // Stackless → Emails' template editor; a build without email modules leaves it out.
+        $templates = self::EMAIL_TEMPLATES;
+        if (self::hasEmails() && class_exists($templates)) {
+            $templates::register();
+        }
         add_filter('plugin_action_links_' . plugin_basename(STACKLESS_EDD_PLUGIN_FILE), function ($links) {
             array_unshift($links, '<a href="' . esc_url(self::url()) . '">' . esc_html__('Modules', 'stackless-lite-edd') . '</a>');
             return $links;
@@ -545,10 +554,13 @@ final class SettingsPage
         if (!$email->isCustomerEmail()) {
             $fields[] = ['id' => $option . '[recipient]', 'type' => 'text', 'title' => __('Recipients', 'stackless-lite-edd'), 'desc' => __('Comma-separated. Empty uses the admin notification emails from Downloads → Settings → Emails.', 'stackless-lite-edd'), 'placeholder' => $email->adminRecipients()];
         }
-        /* translators: %s: list of placeholders */
-        $help = sprintf(__('Leave empty for the default. Placeholders: %s', 'stackless-lite-edd'), implode(' ', $email->placeholders()));
-        $fields[] = ['id' => $option . '[subject]', 'type' => 'text', 'title' => __('Subject', 'stackless-lite-edd'), 'placeholder' => $defaults['subject'], 'desc' => $help];
-        $fields[] = ['id' => $option . '[heading]', 'type' => 'text', 'title' => __('Heading', 'stackless-lite-edd'), 'placeholder' => $defaults['heading'], 'desc' => $help];
+        // A designed email's wording is edited in its template's editor (EmailTemplates), not here.
+        if (!$email->isDesigned()) {
+            /* translators: %s: list of placeholders */
+            $help = sprintf(__('Leave empty for the default. Placeholders: %s', 'stackless-lite-edd'), implode(' ', $email->placeholders()));
+            $fields[] = ['id' => $option . '[subject]', 'type' => 'text', 'title' => __('Subject', 'stackless-lite-edd'), 'placeholder' => $defaults['subject'], 'desc' => $help];
+            $fields[] = ['id' => $option . '[heading]', 'type' => 'text', 'title' => __('Heading', 'stackless-lite-edd'), 'placeholder' => $defaults['heading'], 'desc' => $help];
+        }
         $fields[] = ['type' => 'sectionend'];
         return $fields;
     }
@@ -569,10 +581,20 @@ final class SettingsPage
         exit;
     }
 
+    /**
+     * Stackless → Emails: one email's subject and heading form (?email=<id>), else the template
+     * editor's list of designed emails with the other emails below it (EmailTemplates), else the list.
+     */
     public function renderEmails(): void
     {
         $emails = \StacklessEDD\Core\Emails::all();
         $requested = isset($_GET['email']) ? sanitize_key(wp_unslash($_GET['email'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+        $templates = self::EMAIL_TEMPLATES;
+        $editor = class_exists($templates);
+        if ($editor && !($requested !== '' && isset($emails[$requested]) && !$emails[$requested]->isDesigned())) {
+            $templates::screen($emails, [$this, 'emailsTable']);
+            return;
+        }
         echo '<div class="wrap stackless-admin stackless-screen stackless-emails">';
         UI::header(['title' => __('Emails', 'stackless-lite-edd'), 'description' => __('Every email the modules you switched on can send. They use your EDD email template.', 'stackless-lite-edd'), 'docs' => 'emails']);
         $this->notices();
@@ -595,12 +617,23 @@ final class SettingsPage
             echo '</div>';
             return;
         }
+        $this->emailsTable($emails);
+        echo '</div>';
+    }
+
+    /**
+     * The list of Stackless emails with their own subject and heading form.
+     *
+     * @param array<string,\StacklessEDD\Core\Email> $emails id => email.
+     */
+    public function emailsTable(array $emails): void
+    {
         echo '<div class="stackless-panel stackless-panel--flush"><div class="stackless-table-scroll"><table class="widefat striped stackless-table"><thead><tr>';
         echo '<th scope="col">' . esc_html__('Email', 'stackless-lite-edd') . '</th><th scope="col">' . esc_html__('Module', 'stackless-lite-edd') . '</th><th scope="col">' . esc_html__('Recipient', 'stackless-lite-edd') . '</th><th scope="col">' . esc_html__('Status', 'stackless-lite-edd') . '</th><th scope="col"><span class="screen-reader-text">' . esc_html__('Actions', 'stackless-lite-edd') . '</span></th>';
         echo '</tr></thead><tbody>';
         foreach ($emails as $id => $email) {
             $module = $this->modules->get($email->module());
-            $url = add_query_arg(['page' => self::EMAILS, 'email' => $id], admin_url('admin.php'));
+            $url = $email->editUrl();
             echo '<tr>';
             echo '<td><a href="' . esc_url($url) . '"><strong>' . esc_html($email->title()) . '</strong></a><br><span class="description">' . esc_html($email->description()) . '</span></td>';
             echo '<td>' . esc_html($module ? $module->title() : $email->module()) . '</td>';
@@ -609,6 +642,6 @@ final class SettingsPage
             echo '<td><a class="button" href="' . esc_url($url) . '">' . esc_html__('Manage', 'stackless-lite-edd') . '</a></td>';
             echo '</tr>';
         }
-        echo '</tbody></table></div></div></div>';
+        echo '</tbody></table></div></div>';
     }
 }

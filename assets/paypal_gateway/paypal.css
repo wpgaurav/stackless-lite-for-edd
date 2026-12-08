@@ -105,3 +105,17 @@
 	min-width: 0;
 	margin-bottom: 0.25em;
 }
+
+/* Dark mode (html.stackless-dark or html[data-theme="dark"]): PayPal draws its buttons on white inside its
+   own frame, so on a dark page that white gets a padded, rounded card that reads as a panel, not a
+   cut-out, with its own text in a gray that stays readable on the white. Empty until PayPal renders. */
+:is(html.stackless-dark, html[data-theme="dark"]) .stackless-paypal__buttons:not(:empty) {
+	padding: 14px 14px 6px;
+	border-radius: 10px;
+	background: #fff;
+	color: #5b5b57;
+}
+
+:is(html.stackless-dark, html[data-theme="dark"]) .stackless-paypal__buttons:not(:empty) :not(iframe) {
+	color: #5b5b57;
+}

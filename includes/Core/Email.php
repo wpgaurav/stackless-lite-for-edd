@@ -15,11 +15,21 @@ defined('ABSPATH') || exit;
  *
  * Body templates live in templates/{module}/emails/{name}.php, receive $args plus $email and
  * $heading, and print only the body: no header or footer.
+ *
+ * An email can instead take its subject, heading, text and look from Stackless → Emails (the email
+ * templates in Core\Email\Templates, Stackless only): it returns the template's id from
+ * designTemplateId() and its placeholder values from designVars(). Its on/off switch (and, for admin
+ * emails, its recipients) stay in this email's option and are edited in the template's editor. While
+ * the theme overrides the older body template, that file is still sent, with the editor's subject and
+ * heading.
  */
 abstract class Email
 {
     /** @var \EDD\Emails\Base|null One EDD mailer for every Stackless email: each instance hooks edd_email_send_before/after. */
     private static $mailer;
+
+    /** The template class of Stackless → Emails (not in every build). */
+    private const TEMPLATES = 'StacklessEDD\\Core\\Email\\Templates';
 
     /** Unique, prefixed by the module: subscription_renewal_invoice, license_expiring… */
     abstract public function id(): string;
@@ -116,6 +126,74 @@ abstract class Email
         ]);
     }
 
+    /** The shared EDD mailer (\EDD\Emails\Base), or null without EDD. */
+    public static function eddMailer(): ?\EDD\Emails\Base
+    {
+        if (!self::$mailer && class_exists(\EDD\Emails\Base::class)) {
+            self::$mailer = new \EDD\Emails\Base();
+        }
+        return self::$mailer;
+    }
+
+    /* ----- Stackless → Emails templates ----- */
+
+    /** Id of the template on Stackless → Emails whose wording and design this email sends; '' for none. */
+    public function designTemplateId(): string
+    {
+        return '';
+    }
+
+    /**
+     * Placeholder values for the template, from the same $args and $placeholders send() gets.
+     *
+     * @param array<string,mixed>  $args
+     * @param array<string,string> $placeholders
+     * @return array<string,string>
+     */
+    protected function designVars(array $args, array $placeholders): array
+    {
+        return [];
+    }
+
+    /**
+     * Wording to send instead of the saved wording (a test note), or null for the saved wording.
+     *
+     * @param array<string,mixed> $args
+     * @return array<string,string>|null
+     */
+    protected function designFields(array $args): ?array
+    {
+        return null;
+    }
+
+    /**
+     * Last change to this send's rendered email, such as a subject suffix.
+     *
+     * @param array<string,string> $email        Templates::render() output.
+     * @param array<string,mixed>  $args
+     * @param array<string,string> $placeholders
+     * @return array<string,string>
+     */
+    protected function designFinish(array $email, array $args, array $placeholders): array
+    {
+        return $email;
+    }
+
+    /** Whether this email takes its wording and design from Stackless → Emails (its template is registered). */
+    public function isDesigned(): bool
+    {
+        $id = $this->designTemplateId();
+        $templates = self::TEMPLATES;
+        return $id !== '' && class_exists($templates) && $templates::get($id) !== null;
+    }
+
+    /** Edit link of this email: its template's editor when designed, else its settings on Stackless → Emails. */
+    public function editUrl(): string
+    {
+        $args = $this->isDesigned() ? ['template' => $this->designTemplateId()] : ['email' => $this->id()];
+        return add_query_arg(['page' => \StacklessEDD\Admin\SettingsPage::EMAILS] + $args, admin_url('admin.php'));
+    }
+
     /**
      * Send the email. $to is an address or comma list; for admin emails pass '' to use adminRecipients().
      *
@@ -135,17 +213,36 @@ abstract class Email
         if ($this->isCustomerEmail() && !LiveStore::allowsCustomerEmail($this->id())) {
             return false;
         }
-        $heading = $this->heading($placeholders);
-        $body = $this->body($args, $placeholders);
-        if (!self::$mailer && class_exists(\EDD\Emails\Base::class)) {
-            self::$mailer = new \EDD\Emails\Base();
+        if ($this->isDesigned()) {
+            $templates = self::TEMPLATES;
+            $id = $this->designTemplateId();
+            $designed = $templates::render($id, $this->designVars($args, $placeholders), $this->designFields($args));
+            if (!$designed) {
+                return false;
+            }
+            $designed = $this->designFinish($designed, $args, $placeholders);
+            if ($templates::legacyOverride($id, (string) ($designed['format'] ?? 'html')) === '') {
+                $sent = (bool) $templates::send($to, $designed, ['template' => $id, 'attachments' => $attachments]);
+                if (!$sent) {
+                    Logger::log('emails', sprintf('Email "%s" to %s was not sent.', $this->id(), $to), 'warning');
+                }
+                return $sent;
+            }
+            // The theme still overrides the older body template: send that, with the editor's subject and heading.
+            $subject = (string) $designed['subject'];
+            $heading = (string) $designed['heading'];
+            $body = stackless_edd_get_template_html($this->template(), $args + ['email' => $this, 'heading' => $heading]);
+        } else {
+            $subject = $this->subject($placeholders);
+            $heading = $this->heading($placeholders);
+            $body = $this->body($args, $placeholders);
         }
-        $mailer = self::$mailer;
+        $mailer = self::eddMailer();
         if (!$mailer) {
-            return (bool) wp_mail($to, $this->subject($placeholders), $body, ['Content-Type: text/html; charset=UTF-8'], $attachments);
+            return (bool) wp_mail($to, $subject, $body, ['Content-Type: text/html; charset=UTF-8'], $attachments);
         }
         $mailer->__set('heading', $heading);
-        $sent = (bool) $mailer->send($to, $this->subject($placeholders), $body, $attachments);
+        $sent = (bool) $mailer->send($to, $subject, $body, $attachments);
         if (!$sent) {
             Logger::log('emails', sprintf('Email "%s" to %s was not sent.', $this->id(), $to), 'warning');
         }

@@ -183,7 +183,10 @@ final class Module extends \StacklessEDD\Core\Module
 
         $clear = $params['clear'] !== '' ? $params['clear'] === '1' : get_option('stackless_edd_buy_links_clear', 'yes') === 'yes';
         if ($clear) {
+            // Replacing the cart isn't the shopper emptying it, so a ?paycurrency= lock stays.
+            add_filter('stackless_edd_currency_keep_lock', '__return_true');
             edd_empty_cart();
+            remove_filter('stackless_edd_currency_keep_lock', '__return_true');
         }
 
         $added = 0;
