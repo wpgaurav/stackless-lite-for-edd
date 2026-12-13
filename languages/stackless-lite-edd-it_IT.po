@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for EDD 2.5.0\n"
+"Project-Id-Version: Stackless Lite for EDD 2.6.0\n"
 "Report-Msgid-Bugs-To: https://gauravtiwari.org/support/\n"
-"POT-Creation-Date: 2026-12-08T04:05:57+00:00\n"
-"PO-Revision-Date: 2026-12-07 12:00+0530\n"
+"POT-Creation-Date: 2026-12-13T13:52:32+00:00\n"
+"PO-Revision-Date: 2026-12-13 19:30+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -45,26 +45,26 @@ msgstr "Gaurav Tiwari"
 msgid "https://gauravtiwari.org"
 msgstr "https://gauravtiwari.org"
 
-#: includes/Admin/Documentation.php:76 includes/Admin/UI.php:291
-#: includes/Admin/UI.php:410 includes/Core/LiteUpgrade.php:176
+#: includes/Admin/Documentation.php:83 includes/Admin/UI.php:304
+#: includes/Admin/UI.php:429 includes/Core/LiteUpgrade.php:176
 #: includes/Modules/ProductEnhancements/Fields.php:53
 msgid "Documentation"
 msgstr "Documentazione"
 
-#: includes/Admin/Documentation.php:87
+#: includes/Admin/Documentation.php:94
 msgid "How this works"
 msgstr "Come funziona"
 
-#: includes/Admin/Documentation.php:99
+#: includes/Admin/Documentation.php:106
 msgid "Step-by-step guide"
 msgstr "Guida passo passo"
 
-#: includes/Admin/Documentation.php:185 includes/Modules/BuyLinks/Module.php:29
+#: includes/Admin/Documentation.php:197 includes/Modules/BuyLinks/Module.php:29
 #: includes/Modules/BuyLinks/Module.php:52
 msgid "Buy links"
 msgstr "Link di acquisto"
 
-#: includes/Admin/Documentation.php:185
+#: includes/Admin/Documentation.php:197
 msgid ""
 "A link that fills the cart with this download and opens checkout, with an "
 "optional discount code and a signature so it cannot be edited."
@@ -72,13 +72,13 @@ msgstr ""
 "Un link che riempie il carrello con questo download e apre il checkout, con "
 "un codice sconto facoltativo e una firma che ne impedisce la modifica."
 
-#: includes/Admin/Documentation.php:186
+#: includes/Admin/Documentation.php:198
 #: includes/Modules/HidePriceUntilLogin/Module.php:43
 #: includes/Modules/HidePriceUntilLogin/Module.php:558
 msgid "Hide price until login"
 msgstr "Nascondi il prezzo fino al login"
 
-#: includes/Admin/Documentation.php:186
+#: includes/Admin/Documentation.php:198
 msgid ""
 "Hides this download's price and buying from guests, with a login link in "
 "place of the price."
@@ -86,11 +86,11 @@ msgstr ""
 "Nasconde il prezzo e l’acquisto di questo download agli ospiti, con un link "
 "di accesso al posto del prezzo."
 
-#: includes/Admin/Documentation.php:187
+#: includes/Admin/Documentation.php:199
 msgid "External products"
 msgstr "Prodotti esterni"
 
-#: includes/Admin/Documentation.php:187
+#: includes/Admin/Documentation.php:199
 msgid ""
 "How this download's outbound link opens and is counted. External downloads "
 "can never be added to the cart."
@@ -98,13 +98,13 @@ msgstr ""
 "Come si apre e come viene conteggiato il link in uscita di questo download. "
 "I download esterni non possono mai essere aggiunti al carrello."
 
-#: includes/Admin/Documentation.php:188
+#: includes/Admin/Documentation.php:200
 #: includes/Modules/QuantityLimits/Module.php:571
 #: includes/Modules/QuantityLimits/Module.php:612
 msgid "Quantity limits"
 msgstr "Limiti di quantità"
 
-#: includes/Admin/Documentation.php:188
+#: includes/Admin/Documentation.php:200
 msgid ""
 "Minimum, maximum and step quantities for this download, enforced in the cart "
 "and at checkout."
@@ -112,11 +112,11 @@ msgstr ""
 "Quantità minima, massima e a scaglioni per questo download, applicate nel "
 "carrello e al checkout."
 
-#: includes/Admin/Documentation.php:189
+#: includes/Admin/Documentation.php:201
 msgid "Product details"
 msgstr "Dettagli del prodotto"
 
-#: includes/Admin/Documentation.php:189
+#: includes/Admin/Documentation.php:201
 msgid ""
 "A specifications table on the download page. Empty boxes fill in from EDD "
 "data and also feed product schema."
@@ -124,7 +124,7 @@ msgstr ""
 "Una tabella delle specifiche nella pagina del download. I campi vuoti si "
 "compilano con i dati di EDD e alimentano anche lo schema del prodotto."
 
-#: includes/Admin/Documentation.php:190 includes/Modules/BuyLinks/Module.php:73
+#: includes/Admin/Documentation.php:202 includes/Modules/BuyLinks/Module.php:73
 #: includes/Modules/CustomCartText/Module.php:67
 #: includes/Modules/CustomCartText/Module.php:307
 #: includes/Modules/ExternalProduct/Module.php:62
@@ -133,11 +133,11 @@ msgstr ""
 msgid "Button text"
 msgstr "Testo del pulsante"
 
-#: includes/Admin/Documentation.php:190
+#: includes/Admin/Documentation.php:202
 msgid "Renames the purchase button for this download only."
 msgstr "Rinomina il pulsante di acquisto solo per questo download."
 
-#: includes/Admin/Documentation.php:191 includes/Admin/SettingsPage.php:267
+#: includes/Admin/Documentation.php:203 includes/Admin/SettingsPage.php:271
 #: includes/Modules/AirwallexGateway/Module.php:137
 #: includes/Modules/BraintreeGateway/Gateway.php:159
 #: includes/Modules/ExtraEnhancements/Module.php:65
@@ -153,7 +153,7 @@ msgstr "Rinomina il pulsante di acquisto solo per questo download."
 msgid "Checkout"
 msgstr "Checkout"
 
-#: includes/Admin/Documentation.php:191
+#: includes/Admin/Documentation.php:203
 msgid ""
 "Which payment methods can pay for this download, and where buyers land after "
 "paying."
@@ -161,7 +161,7 @@ msgstr ""
 "Quali metodi di pagamento possono pagare questo download e dove atterrano "
 "gli acquirenti dopo il pagamento."
 
-#: includes/Admin/Documentation.php:192
+#: includes/Admin/Documentation.php:204
 #: includes/Modules/PayWhatYouLike/Cart.php:754
 #: includes/Modules/PayWhatYouLike/Module.php:31
 #: includes/Modules/PayWhatYouLike/Module.php:55
@@ -170,19 +170,19 @@ msgstr ""
 msgid "Pay what you like"
 msgstr "Paga quello che vuoi"
 
-#: includes/Admin/Documentation.php:192
+#: includes/Admin/Documentation.php:204
 msgid ""
 "Buyers choose what to pay, within the minimum and optional maximum you set."
 msgstr ""
 "Gli acquirenti scelgono quanto pagare, entro il minimo e l’eventuale massimo "
 "che imposti."
 
-#: includes/Admin/Documentation.php:193
+#: includes/Admin/Documentation.php:205
 #: includes/Modules/SoldCount/Module.php:27
 msgid "Sold count"
 msgstr "Conteggio venduti"
 
-#: includes/Admin/Documentation.php:193
+#: includes/Admin/Documentation.php:205
 msgid ""
 "Shows an \"X sold\" badge once sales pass the threshold, using EDD's own "
 "sales count."
@@ -190,41 +190,41 @@ msgstr ""
 "Mostra un badge \"X venduti\" una volta superata la soglia di vendite, "
 "usando il conteggio vendite di EDD."
 
-#: includes/Admin/Documentation.php:194
+#: includes/Admin/Documentation.php:206
 #: includes/Modules/ServiceProducts/Module.php:139
 #: includes/Modules/ServiceProducts/Module.php:142
 #: includes/Modules/ServiceProducts/Module.php:156
 msgid "Service"
 msgstr "Servizio"
 
-#: includes/Admin/Documentation.php:194
+#: includes/Admin/Documentation.php:206
 msgid ""
 "Instructions and an optional booking link the customer gets after paying."
 msgstr ""
 "Istruzioni e un link di prenotazione facoltativo che il cliente riceve dopo "
 "il pagamento."
 
-#: includes/Admin/Documentation.php:195
+#: includes/Admin/Documentation.php:207
 #: includes/Modules/FreePriceText/Module.php:29
 #: includes/Modules/FreePriceText/Module.php:46
 #: includes/Modules/FreePriceText/Module.php:397
 msgid "Free price text"
 msgstr "Testo per prezzo gratuito"
 
-#: includes/Admin/Documentation.php:195
+#: includes/Admin/Documentation.php:207
 msgid "Text shown instead of the price when this download costs nothing."
 msgstr ""
 "Testo mostrato al posto del prezzo quando questo download non costa nulla."
 
 #. translators: %s: copy badge, for example "Copy 2"
-#: includes/Admin/Documentation.php:196
+#: includes/Admin/Documentation.php:208
 #: includes/Modules/PolarGateway/Copies.php:72
 #: includes/Modules/PolarGateway/Gateway.php:144
 #: includes/Modules/PolarGateway/Module.php:23
 msgid "Polar"
 msgstr "Polar"
 
-#: includes/Admin/Documentation.php:196
+#: includes/Admin/Documentation.php:208
 msgid ""
 "Links this download to a Polar product, so Polar's hosted checkout can sell "
 "it with sales tax and VAT handled for you."
@@ -233,19 +233,19 @@ msgstr ""
 "Polar può venderlo gestendo per te imposta sulle vendite e IVA."
 
 #. translators: %s: section name, such as "Subscriptions"
-#: includes/Admin/Documentation.php:208
+#: includes/Admin/Documentation.php:220
 #, php-format
 msgid "Help: %s"
 msgstr "Aiuto: %s"
 
 #. translators: %s: section name, such as "Subscriptions"
-#: includes/Admin/Documentation.php:208
+#: includes/Admin/Documentation.php:220
 msgid "Help"
 msgstr "Aiuto"
 
-#: includes/Admin/Documentation.php:302 includes/Admin/SettingsPage.php:100
-#: includes/Admin/UI.php:293 includes/Admin/UI.php:376
-#: includes/Admin/UI.php:384 includes/Core/LiteUpgrade.php:92
+#: includes/Admin/Documentation.php:318 includes/Admin/SettingsPage.php:104
+#: includes/Admin/UI.php:306 includes/Admin/UI.php:392
+#: includes/Admin/UI.php:402 includes/Core/LiteUpgrade.php:92
 #: includes/Core/LiteUpgrade.php:134 includes/Core/LiteUpgrade.php:177
 #: includes/Core/LiteUpgrade.php:189
 #: includes/Modules/FlutterwaveGateway/Gateway.php:209
@@ -273,10 +273,10 @@ msgstr "Pagina del download"
 msgid "More"
 msgstr "Altro"
 
-#: includes/Admin/DownloadTabs.php:227 includes/Admin/SettingsPage.php:110
-#: includes/Admin/SettingsPage.php:111 includes/Admin/SettingsPage.php:118
-#: includes/Admin/SettingsPage.php:320 includes/Admin/UI.php:364
-#: includes/Modules/GatewayTools/Module.php:86
+#: includes/Admin/DownloadTabs.php:227 includes/Admin/SettingsPage.php:114
+#: includes/Admin/SettingsPage.php:115 includes/Admin/SettingsPage.php:122
+#: includes/Admin/SettingsPage.php:324 includes/Admin/UI.php:377
+#: includes/Modules/GatewayTools/Module.php:97
 msgid "Stackless"
 msgstr "Stackless"
 
@@ -284,126 +284,126 @@ msgstr "Stackless"
 msgid "(has settings)"
 msgstr "(ha impostazioni)"
 
-#: includes/Admin/SettingsPage.php:92 includes/Admin/SettingsPage.php:474
-#: includes/Admin/SettingsPage.php:475 includes/Admin/SettingsPage.php:477
+#: includes/Admin/SettingsPage.php:92 includes/Admin/SettingsPage.php:478
+#: includes/Admin/SettingsPage.php:479 includes/Admin/SettingsPage.php:481
 msgid "Modules"
 msgstr "Moduli"
 
-#: includes/Admin/SettingsPage.php:100
+#: includes/Admin/SettingsPage.php:104
 msgid "Changelog"
 msgstr "Changelog"
 
-#: includes/Admin/SettingsPage.php:118 includes/Admin/UI.php:347
+#: includes/Admin/SettingsPage.php:122 includes/Admin/UI.php:360
 msgid "Dashboard"
 msgstr "Bacheca"
 
-#: includes/Admin/SettingsPage.php:129 includes/Admin/SettingsPage.php:404
-#: includes/Admin/SettingsPage.php:444 includes/Admin/UI.php:275
-#: includes/Admin/UI.php:348
+#: includes/Admin/SettingsPage.php:133 includes/Admin/SettingsPage.php:408
+#: includes/Admin/SettingsPage.php:448 includes/Admin/UI.php:284
+#: includes/Admin/UI.php:361
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: includes/Admin/SettingsPage.php:131 includes/Admin/SettingsPage.php:599
-#: includes/Admin/UI.php:351 includes/Modules/ServiceProducts/Module.php:61
+#: includes/Admin/SettingsPage.php:135 includes/Admin/SettingsPage.php:607
+#: includes/Admin/UI.php:364 includes/Modules/ServiceProducts/Module.php:61
 msgid "Emails"
 msgstr "Email"
 
-#: includes/Admin/SettingsPage.php:134 includes/Admin/SettingsPage.php:523
-#: includes/Admin/UI.php:354 includes/Modules/ProductEnhancements/Fields.php:39
+#: includes/Admin/SettingsPage.php:138 includes/Admin/SettingsPage.php:531
+#: includes/Admin/UI.php:367 includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr "Licenza"
 
-#: includes/Admin/SettingsPage.php:165 includes/Admin/SettingsPage.php:328
-#: includes/Admin/SettingsPage.php:641
+#: includes/Admin/SettingsPage.php:169 includes/Admin/SettingsPage.php:332
+#: includes/Admin/SettingsPage.php:649
 msgid "On"
 msgstr "Attivo"
 
-#: includes/Admin/SettingsPage.php:166 includes/Admin/SettingsPage.php:328
-#: includes/Admin/SettingsPage.php:641
+#: includes/Admin/SettingsPage.php:170 includes/Admin/SettingsPage.php:332
+#: includes/Admin/SettingsPage.php:649
 #: includes/Modules/BraintreeGateway/Gateway.php:170
 msgid "Off"
 msgstr "Disattivato"
 
-#: includes/Admin/SettingsPage.php:167
+#: includes/Admin/SettingsPage.php:171
 msgid "Could not save. Reload and try again."
 msgstr "Impossibile salvare. Ricarica e riprova."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:169
+#: includes/Admin/SettingsPage.php:173
 #, php-format
 msgid "%s is on."
 msgstr "%s è attivo."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:171
+#: includes/Admin/SettingsPage.php:175
 #, php-format
 msgid "%s is off."
 msgstr "%s è disattivato."
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:173 includes/Admin/SettingsPage.php:334
+#: includes/Admin/SettingsPage.php:177 includes/Admin/SettingsPage.php:338
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr "%1$d di %2$d attivi"
 
-#: includes/Admin/SettingsPage.php:174 includes/Admin/UI.php:437
+#: includes/Admin/SettingsPage.php:178 includes/Admin/UI.php:456
 msgid "Copied"
 msgstr "Copiato"
 
-#: includes/Admin/SettingsPage.php:185
+#: includes/Admin/SettingsPage.php:189
 msgid "You are not allowed to change modules."
 msgstr "Non hai il permesso di modificare i moduli."
 
-#: includes/Admin/SettingsPage.php:190
+#: includes/Admin/SettingsPage.php:194
 msgid "Unknown module."
 msgstr "Modulo sconosciuto."
 
 #. translators: %s: comma-separated module names
-#: includes/Admin/SettingsPage.php:235
+#: includes/Admin/SettingsPage.php:239
 #, php-format
 msgid "Also switched on %s, which this module needs."
 msgstr "Attivato anche %s, di cui questo modulo ha bisogno."
 
-#: includes/Admin/SettingsPage.php:265 includes/Core/lite-pro-modules.php:18
+#: includes/Admin/SettingsPage.php:269 includes/Core/lite-pro-modules.php:18
 #: includes/Modules/RazorpayGateway/Module.php:140
 msgid "Subscriptions"
 msgstr "Abbonamenti"
 
-#: includes/Admin/SettingsPage.php:266
+#: includes/Admin/SettingsPage.php:270
 #: includes/Modules/PayPalGateway/Module.php:141
 msgid "Payments"
 msgstr "Pagamenti"
 
-#: includes/Admin/SettingsPage.php:268
+#: includes/Admin/SettingsPage.php:272
 msgid "Sales & invoices"
 msgstr "Vendite e fatture"
 
-#: includes/Admin/SettingsPage.php:269
+#: includes/Admin/SettingsPage.php:273
 msgid "Currency"
 msgstr "Valuta"
 
-#: includes/Admin/SettingsPage.php:270
+#: includes/Admin/SettingsPage.php:274
 msgid "Access & licensing"
 msgstr "Accesso e licenze"
 
-#: includes/Admin/SettingsPage.php:271
+#: includes/Admin/SettingsPage.php:275
 msgid "Catalog"
 msgstr "Catalogo"
 
-#: includes/Admin/SettingsPage.php:272
+#: includes/Admin/SettingsPage.php:276
 msgid "Store tools"
 msgstr "Strumenti del negozio"
 
-#: includes/Admin/SettingsPage.php:273
+#: includes/Admin/SettingsPage.php:277
 #: includes/Modules/EddOptimizer/Module.php:54
 msgid "Admin"
 msgstr "Amministrazione"
 
-#: includes/Admin/SettingsPage.php:300
+#: includes/Admin/SettingsPage.php:304
 msgid "Settings saved."
 msgstr "Impostazioni salvate."
 
-#: includes/Admin/SettingsPage.php:320
+#: includes/Admin/SettingsPage.php:324
 msgid ""
 "You don't need any other add-ons for Easy Digital Downloads. Switch on only "
 "what you use; switched-off modules load no code."
@@ -411,68 +411,68 @@ msgstr ""
 "Non ti servono altri add-on per Easy Digital Downloads. Attiva solo ciò che "
 "usi: i moduli disattivati non caricano alcun codice."
 
-#: includes/Admin/SettingsPage.php:324 includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:328 includes/Admin/SettingsPage.php:329
 msgid "Search modules"
 msgstr "Cerca moduli"
 
-#: includes/Admin/SettingsPage.php:326
+#: includes/Admin/SettingsPage.php:330
 msgid "Filter modules"
 msgstr "Filtra moduli"
 
-#: includes/Admin/SettingsPage.php:328
+#: includes/Admin/SettingsPage.php:332
 msgid "All"
 msgstr "Tutti"
 
-#: includes/Admin/SettingsPage.php:354
+#: includes/Admin/SettingsPage.php:358
 msgid "No modules match your search."
 msgstr "Nessun modulo corrisponde alla tua ricerca."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:381
+#: includes/Admin/SettingsPage.php:385
 #, php-format
 msgid "Enable %s"
 msgstr "Attiva %s"
 
-#: includes/Admin/SettingsPage.php:389 includes/Admin/UI.php:383
+#: includes/Admin/SettingsPage.php:393 includes/Admin/UI.php:401
 msgid "Docs"
 msgstr "Documentazione"
 
-#: includes/Admin/SettingsPage.php:397
+#: includes/Admin/SettingsPage.php:401
 #: includes/Modules/PayPalGateway/Disputes.php:112
 msgid "Open"
 msgstr "Apri"
 
-#: includes/Admin/SettingsPage.php:444
+#: includes/Admin/SettingsPage.php:448
 msgid "Configure the modules you have switched on."
 msgstr "Configura i moduli che hai attivato."
 
-#: includes/Admin/SettingsPage.php:448
+#: includes/Admin/SettingsPage.php:452
 msgid "No settings yet"
 msgstr "Ancora nessuna impostazione"
 
-#: includes/Admin/SettingsPage.php:448 includes/Admin/SettingsPage.php:483
+#: includes/Admin/SettingsPage.php:452 includes/Admin/SettingsPage.php:487
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr "Attiva un modulo dalla bacheca per configurarlo qui."
 
-#: includes/Admin/SettingsPage.php:448 includes/Admin/SettingsPage.php:616
+#: includes/Admin/SettingsPage.php:452 includes/Admin/SettingsPage.php:624
 msgid "Open Dashboard"
 msgstr "Apri la bacheca"
 
-#: includes/Admin/SettingsPage.php:485
+#: includes/Admin/SettingsPage.php:489
 msgid "That module is switched off or has no settings."
 msgstr "Quel modulo è disattivato o non ha impostazioni."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:497
+#: includes/Admin/SettingsPage.php:501
 #, php-format
 msgid "How to set up %s"
 msgstr "Come configurare %s"
 
-#: includes/Admin/SettingsPage.php:511 includes/Admin/SettingsPage.php:610
+#: includes/Admin/SettingsPage.php:519 includes/Admin/SettingsPage.php:618
 msgid "Save changes"
 msgstr "Salva modifiche"
 
-#: includes/Admin/SettingsPage.php:523
+#: includes/Admin/SettingsPage.php:531
 msgid ""
 "Activate your license for automatic updates and support. Every feature works "
 "without it."
@@ -480,26 +480,26 @@ msgstr ""
 "Attiva la tua licenza per aggiornamenti automatici e assistenza. Ogni "
 "funzione opera anche senza."
 
-#: includes/Admin/SettingsPage.php:538
+#: includes/Admin/SettingsPage.php:546
 msgid ""
 "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 "Attiva il modulo Licenza e aggiornamenti nella Dashboard per gestire la tua "
 "licenza."
 
-#: includes/Admin/SettingsPage.php:552
+#: includes/Admin/SettingsPage.php:560
 msgid "Enable"
 msgstr "Attiva"
 
-#: includes/Admin/SettingsPage.php:552
+#: includes/Admin/SettingsPage.php:560
 msgid "Send this email"
 msgstr "Invia questa email"
 
-#: includes/Admin/SettingsPage.php:555
+#: includes/Admin/SettingsPage.php:563
 msgid "Recipients"
 msgstr "Destinatari"
 
-#: includes/Admin/SettingsPage.php:555
+#: includes/Admin/SettingsPage.php:563
 msgid ""
 "Comma-separated. Empty uses the admin notification emails from Downloads → "
 "Settings → Emails."
@@ -508,23 +508,23 @@ msgstr ""
 "da Download → Impostazioni → Email."
 
 #. translators: %s: list of placeholders
-#: includes/Admin/SettingsPage.php:560
+#: includes/Admin/SettingsPage.php:568
 #, php-format
 msgid "Leave empty for the default. Placeholders: %s"
 msgstr "Lascia vuoto per il predefinito. Segnaposto: %s"
 
-#: includes/Admin/SettingsPage.php:561
+#: includes/Admin/SettingsPage.php:569
 msgid "Subject"
 msgstr "Oggetto"
 
-#: includes/Admin/SettingsPage.php:562
+#: includes/Admin/SettingsPage.php:570
 #: includes/Modules/CheckoutEnhancements/Admin.php:58
 #: includes/Modules/PayWhatYouLike/Module.php:56
 #: includes/Modules/ServiceProducts/Module.php:51
 msgid "Heading"
 msgstr "Titolo"
 
-#: includes/Admin/SettingsPage.php:599
+#: includes/Admin/SettingsPage.php:607
 msgid ""
 "Every email the modules you switched on can send. They use your EDD email "
 "template."
@@ -532,15 +532,15 @@ msgstr ""
 "Ogni email che i moduli attivati possono inviare. Usano il tuo template "
 "email di EDD."
 
-#: includes/Admin/SettingsPage.php:604
+#: includes/Admin/SettingsPage.php:612
 msgid "All emails"
 msgstr "Tutte le email"
 
-#: includes/Admin/SettingsPage.php:616
+#: includes/Admin/SettingsPage.php:624
 msgid "No emails yet"
 msgstr "Ancora nessuna email"
 
-#: includes/Admin/SettingsPage.php:616
+#: includes/Admin/SettingsPage.php:624
 msgid ""
 "Switch on a module that sends email (Subscriptions, Software Licensing, "
 "Invoices, Quotes) to manage its emails here."
@@ -548,25 +548,25 @@ msgstr ""
 "Attiva un modulo che invia email (Abbonamenti, Licenze software, Fatture, "
 "Preventivi) per gestirne qui le email."
 
-#: includes/Admin/SettingsPage.php:632
+#: includes/Admin/SettingsPage.php:640
 msgid "Email"
 msgstr "Email"
 
-#: includes/Admin/SettingsPage.php:632
+#: includes/Admin/SettingsPage.php:640
 msgid "Module"
 msgstr "Modulo"
 
-#: includes/Admin/SettingsPage.php:632
+#: includes/Admin/SettingsPage.php:640
 msgid "Recipient"
 msgstr "Destinatario"
 
-#: includes/Admin/SettingsPage.php:632
+#: includes/Admin/SettingsPage.php:640
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:39
 #: includes/Modules/StripeGateway/Admin.php:213
 msgid "Status"
 msgstr "Stato"
 
-#: includes/Admin/SettingsPage.php:632
+#: includes/Admin/SettingsPage.php:640
 #: templates/airwallex_gateway/payment-methods.php:50
 #: templates/braintree_gateway/payment-methods.php:70
 #: templates/mollie_gateway/payment-methods.php:62
@@ -577,16 +577,16 @@ msgstr "Stato"
 msgid "Actions"
 msgstr "Azioni"
 
-#: includes/Admin/SettingsPage.php:640
+#: includes/Admin/SettingsPage.php:648
 msgid "Customer"
 msgstr "Cliente"
 
-#: includes/Admin/SettingsPage.php:642
-#: includes/Modules/GatewayTools/Module.php:173
+#: includes/Admin/SettingsPage.php:650
+#: includes/Modules/GatewayTools/Module.php:184
 msgid "Manage"
 msgstr "Gestisci"
 
-#: includes/Admin/UI.php:437 includes/Modules/BuyLinks/Admin.php:93
+#: includes/Admin/UI.php:456 includes/Modules/BuyLinks/Admin.php:93
 msgid "Copy"
 msgstr "Copia"
 
@@ -1637,10 +1637,48 @@ msgid "Store-at-a-glance numbers and guidance while you work"
 msgstr "I numeri del negozio a colpo d’occhio e indicazioni mentre lavori"
 
 #: includes/Core/lite-pro-modules.php:340
+msgid "White label"
+msgstr "White label"
+
+#: includes/Core/lite-pro-modules.php:341
+msgid ""
+"Your agency's name, icon and links on every admin screen, and a cleaner EDD "
+"admin for the client sites you hand over."
+msgstr ""
+"Nome, icona e link della tua agenzia in ogni schermata di amministrazione, e "
+"un'amministrazione di EDD più pulita per i siti dei clienti che consegni."
+
+#: includes/Core/lite-pro-modules.php:346
+msgid ""
+"Your brand name, menu label, icon, author and links in place of Stackless"
+msgstr ""
+"Il tuo nome di marchio, etichetta del menu, icona, autore e link al posto di "
+"Stackless"
+
+#: includes/Core/lite-pro-modules.php:347
+msgid ""
+"Named admins keep the module dashboard, license and branding to themselves"
+msgstr ""
+"Gli amministratori indicati tengono per sé la dashboard dei moduli, la "
+"licenza e il marchio"
+
+#: includes/Core/lite-pro-modules.php:348
+msgid "One branding for every client site from wp-config.php"
+msgstr "Un unico marchio per tutti i siti dei clienti da wp-config.php"
+
+#: includes/Core/lite-pro-modules.php:349
+msgid ""
+"A Downloads menu with your label and icon, without EDD's extensions, "
+"promotions and Help tabs"
+msgstr ""
+"Un menu Download con la tua etichetta e icona, senza estensioni, promozioni "
+"e schede di aiuto di EDD"
+
+#: includes/Core/lite-pro-modules.php:353
 msgid "FluentCRM"
 msgstr "FluentCRM"
 
-#: includes/Core/lite-pro-modules.php:341
+#: includes/Core/lite-pro-modules.php:354
 msgid ""
 "Connect Stackless to FluentCRM: triggers, tags and lists for subscriptions, "
 "licenses, invoices and quotes, plus email smart codes."
@@ -1648,7 +1686,7 @@ msgstr ""
 "Collega Stackless a FluentCRM: trigger, tag e liste per abbonamenti, "
 "licenze, fatture e preventivi, più smart code per le email."
 
-#: includes/Core/lite-pro-modules.php:346
+#: includes/Core/lite-pro-modules.php:359
 msgid ""
 "Automation triggers for subscriptions, renewals, licenses, invoices and "
 "quotes"
@@ -1656,23 +1694,23 @@ msgstr ""
 "Trigger di automazione per abbonamenti, rinnovi, licenze, fatture e "
 "preventivi"
 
-#: includes/Core/lite-pro-modules.php:347
+#: includes/Core/lite-pro-modules.php:360
 msgid "Tags and lists that follow subscription status"
 msgstr "Tag e liste che seguono lo stato dell’abbonamento"
 
-#: includes/Core/lite-pro-modules.php:348
+#: includes/Core/lite-pro-modules.php:361
 msgid "Smart codes for your emails"
 msgstr "Smart code per le tue email"
 
-#: includes/Core/lite-pro-modules.php:349
+#: includes/Core/lite-pro-modules.php:362
 msgid "Subscriptions and licenses on each contact's profile"
 msgstr "Abbonamenti e licenze nel profilo di ogni contatto"
 
-#: includes/Core/lite-pro-modules.php:353
+#: includes/Core/lite-pro-modules.php:366
 msgid "Webhooks and REST API"
 msgstr "Webhook e API REST"
 
-#: includes/Core/lite-pro-modules.php:354
+#: includes/Core/lite-pro-modules.php:367
 msgid ""
 "Connect Stackless to Zapier, Make, n8n or your own code with order, "
 "subscription and license webhooks and a subscriptions REST API."
@@ -1680,7 +1718,7 @@ msgstr ""
 "Collega Stackless a Zapier, Make, n8n o al tuo codice con webhook per "
 "ordini, abbonamenti e licenze e una REST API degli abbonamenti."
 
-#: includes/Core/lite-pro-modules.php:359
+#: includes/Core/lite-pro-modules.php:372
 msgid ""
 "Signed webhooks for order, subscription and license events, retried on "
 "failure"
@@ -1688,20 +1726,20 @@ msgstr ""
 "Webhook firmati per eventi di ordini, abbonamenti e licenze, ritentati in "
 "caso di errore"
 
-#: includes/Core/lite-pro-modules.php:360
+#: includes/Core/lite-pro-modules.php:373
 msgid "A subscriptions REST API: list, read, cancel and reactivate"
 msgstr ""
 "Un’API REST degli abbonamenti: elencare, leggere, annullare e riattivare"
 
-#: includes/Core/lite-pro-modules.php:361
+#: includes/Core/lite-pro-modules.php:374
 msgid "Works with EDD API keys"
 msgstr "Funziona con le chiavi API di EDD"
 
-#: includes/Core/lite-pro-modules.php:365
+#: includes/Core/lite-pro-modules.php:378
 msgid "AI agents"
 msgstr "Agenti AI"
 
-#: includes/Core/lite-pro-modules.php:366
+#: includes/Core/lite-pro-modules.php:379
 msgid ""
 "Let AI agents like Claude, ChatGPT and Cursor run your store through Site "
 "Agent, asking you before anything reaches a customer."
@@ -1710,27 +1748,27 @@ msgstr ""
 "tramite Site Agent, chiedendoti conferma prima che qualcosa arrivi a un "
 "cliente."
 
-#: includes/Core/lite-pro-modules.php:371
+#: includes/Core/lite-pro-modules.php:384
 msgid "Sales reports, best sellers, orders, customers and downloads"
 msgstr "Report delle vendite, più venduti, ordini, clienti e download"
 
-#: includes/Core/lite-pro-modules.php:372
+#: includes/Core/lite-pro-modules.php:385
 msgid "Invoices, quotes, subscriptions, licenses and page access"
 msgstr "Fatture, preventivi, abbonamenti, licenze e accesso alle pagine"
 
-#: includes/Core/lite-pro-modules.php:373
+#: includes/Core/lite-pro-modules.php:386
 msgid "Agents work as a WordPress user you choose"
 msgstr "Gli agenti lavorano come un utente WordPress che scegli tu"
 
-#: includes/Core/lite-pro-modules.php:374
+#: includes/Core/lite-pro-modules.php:387
 msgid "Agents ask you before anything reaches a customer"
 msgstr "Gli agenti ti chiedono conferma prima che qualcosa arrivi a un cliente"
 
-#: includes/Core/lite-pro-modules.php:378
+#: includes/Core/lite-pro-modules.php:391
 msgid "Post-purchase offers"
 msgstr "Offerte post-acquisto"
 
-#: includes/Core/lite-pro-modules.php:379
+#: includes/Core/lite-pro-modules.php:392
 msgid ""
 "A one-click offer on the receipt page, charged to the payment method saved "
 "with the order, or a payment link when there is none."
@@ -1739,7 +1777,7 @@ msgstr ""
 "pagamento salvato con l’ordine, oppure un link di pagamento quando non ce "
 "n’è uno."
 
-#: includes/Core/lite-pro-modules.php:384
+#: includes/Core/lite-pro-modules.php:397
 msgid ""
 "One offer after a completed order, picked by downloads, categories, subtotal "
 "and payment method"
@@ -1747,7 +1785,7 @@ msgstr ""
 "Un’offerta dopo un ordine completato, scelta in base a download, categorie, "
 "subtotale e metodo di pagamento"
 
-#: includes/Core/lite-pro-modules.php:385
+#: includes/Core/lite-pro-modules.php:398
 msgid ""
 "One click charges the saved payment method on Stripe, PayPal, Square, Mollie "
 "and Razorpay"
@@ -1755,21 +1793,21 @@ msgstr ""
 "Un clic addebita il metodo di pagamento salvato su Stripe, PayPal, Square, "
 "Mollie e Razorpay"
 
-#: includes/Core/lite-pro-modules.php:386
+#: includes/Core/lite-pro-modules.php:399
 msgid ""
 "A payment link for guests, other gateways and merchant-of-record gateways"
 msgstr ""
 "Un link di pagamento per ospiti, altri gateway e gateway merchant of record"
 
-#: includes/Core/lite-pro-modules.php:387
+#: includes/Core/lite-pro-modules.php:400
 msgid "Each click counts once, with take rates and revenue per offer"
 msgstr "Ogni clic conta una volta, con tasso di adesione e ricavi per offerta"
 
-#: includes/Core/lite-pro-modules.php:391
+#: includes/Core/lite-pro-modules.php:404
 msgid "Checkout recovery"
 msgstr "Recupero checkout"
 
-#: includes/Core/lite-pro-modules.php:392
+#: includes/Core/lite-pro-modules.php:405
 msgid ""
 "Emails shoppers who leave checkout, with a signed link that refills their "
 "cart, an optional discount code and recovered revenue reports."
@@ -1778,13 +1816,13 @@ msgstr ""
 "riempie di nuovo il carrello, un codice sconto facoltativo e report sui "
 "ricavi recuperati."
 
-#: includes/Core/lite-pro-modules.php:397
+#: includes/Core/lite-pro-modules.php:410
 msgid ""
 "Up to three reminders, with an optional one-use discount code in the last one"
 msgstr ""
 "Fino a tre promemoria, con un codice sconto monouso facoltativo nell’ultimo"
 
-#: includes/Core/lite-pro-modules.php:398
+#: includes/Core/lite-pro-modules.php:411
 msgid ""
 "Captures only with consent or your legitimate-interest notice, with one-"
 "click unsubscribe"
@@ -1792,20 +1830,20 @@ msgstr ""
 "Raccoglie solo con consenso o con la tua informativa di legittimo interesse, "
 "con disiscrizione con un clic"
 
-#: includes/Core/lite-pro-modules.php:399
+#: includes/Core/lite-pro-modules.php:412
 msgid "Signed links that refill the cart and go straight to checkout"
 msgstr ""
 "Link firmati che riempiono di nuovo il carrello e portano dritti al checkout"
 
-#: includes/Core/lite-pro-modules.php:400
+#: includes/Core/lite-pro-modules.php:413
 msgid "Recovered revenue report, plus FluentCRM triggers and smart codes"
 msgstr "Report dei ricavi recuperati, più trigger e smart code di FluentCRM"
 
-#: includes/Core/lite-pro-modules.php:404
+#: includes/Core/lite-pro-modules.php:417
 msgid "VAT numbers"
 msgstr "Partite IVA"
 
-#: includes/Core/lite-pro-modules.php:405
+#: includes/Core/lite-pro-modules.php:418
 msgid ""
 "A VAT number field at checkout, checked with VIES, with the EU reverse "
 "charge for valid business buyers and the proof saved on the order."
@@ -1814,7 +1852,7 @@ msgstr ""
 "l’inversione contabile UE per gli acquirenti aziendali validi e la prova "
 "salvata sull’ordine."
 
-#: includes/Core/lite-pro-modules.php:410
+#: includes/Core/lite-pro-modules.php:423
 msgid ""
 "VAT number field with the billing address on the shortcode and block "
 "checkouts"
@@ -1822,14 +1860,14 @@ msgstr ""
 "Campo partita IVA con l’indirizzo di fatturazione nel checkout con shortcode "
 "e con blocco"
 
-#: includes/Core/lite-pro-modules.php:411
+#: includes/Core/lite-pro-modules.php:424
 msgid ""
 "Checked with VIES, cached for a week, with a safe fallback when VIES is down"
 msgstr ""
 "Verificato con VIES, memorizzato nella cache per una settimana, con un "
 "ripiego sicuro quando VIES non risponde"
 
-#: includes/Core/lite-pro-modules.php:412
+#: includes/Core/lite-pro-modules.php:425
 msgid ""
 "Reverse charge for valid business buyers in another EU country, with live "
 "totals"
@@ -1837,7 +1875,7 @@ msgstr ""
 "Inversione contabile per acquirenti aziendali validi di un altro paese UE, "
 "con totali in tempo reale"
 
-#: includes/Core/lite-pro-modules.php:413
+#: includes/Core/lite-pro-modules.php:426
 msgid ""
 "Number, VIES result and consultation number saved on the order and shown on "
 "receipts and emails"
@@ -1845,7 +1883,7 @@ msgstr ""
 "Numero, esito VIES e numero di consultazione salvati nell’ordine e mostrati "
 "su ricevute ed email"
 
-#: includes/Core/lite-pro-modules.php:414
+#: includes/Core/lite-pro-modules.php:427
 msgid ""
 "Northern Ireland numbers checked; UK, Swiss and Norwegian numbers kept on "
 "the order"
@@ -1853,18 +1891,18 @@ msgstr ""
 "Numeri dell’Irlanda del Nord verificati; numeri del Regno Unito, svizzeri e "
 "norvegesi conservati nell’ordine"
 
-#: includes/Core/lite-pro-modules.php:415
+#: includes/Core/lite-pro-modules.php:428
 msgid ""
 "Personal data export and erasure that follows EDD's order privacy settings"
 msgstr ""
 "Esportazione e cancellazione dei dati personali secondo le impostazioni di "
 "privacy degli ordini di EDD"
 
-#: includes/Core/lite-pro-modules.php:419
+#: includes/Core/lite-pro-modules.php:432
 msgid "Gift cards and store credit"
 msgstr "Carte regalo e credito del negozio"
 
-#: includes/Core/lite-pro-modules.php:420
+#: includes/Core/lite-pro-modules.php:433
 msgid ""
 "Sell gift cards that email a code, keep store credit with a full ledger, "
 "redeem partial balances and refund to store credit."
@@ -1873,7 +1911,7 @@ msgstr ""
 "negozio con un registro completo, usa saldi parziali e rimborsa sul credito "
 "del negozio."
 
-#: includes/Core/lite-pro-modules.php:425
+#: includes/Core/lite-pro-modules.php:438
 msgid ""
 "Any download without variable prices can be a gift card, emailed to the "
 "recipient with a message"
@@ -1881,7 +1919,7 @@ msgstr ""
 "Qualsiasi download senza prezzi variabili può essere una carta regalo, "
 "inviata via email al destinatario con un messaggio"
 
-#: includes/Core/lite-pro-modules.php:426
+#: includes/Core/lite-pro-modules.php:439
 msgid ""
 "Partial balances at checkout: cards pay for downloads and their tax, the "
 "rest stays on the card"
@@ -1889,7 +1927,7 @@ msgstr ""
 "Saldi parziali al checkout: le carte pagano i download e le relative "
 "imposte, il resto rimane sulla carta"
 
-#: includes/Core/lite-pro-modules.php:427
+#: includes/Core/lite-pro-modules.php:440
 msgid ""
 "Store credit per customer, applied by itself at checkout and shown on the "
 "account page"
@@ -1897,19 +1935,19 @@ msgstr ""
 "Credito del negozio per cliente, applicato da solo al checkout e mostrato "
 "nella pagina account"
 
-#: includes/Core/lite-pro-modules.php:428
+#: includes/Core/lite-pro-modules.php:441
 msgid "Refund an order to store credit from the EDD refund dialog"
 msgstr ""
 "Rimborsa un ordine come credito del negozio dalla finestra di rimborso di EDD"
 
-#: includes/Core/lite-pro-modules.php:429
+#: includes/Core/lite-pro-modules.php:442
 msgid ""
 "A full ledger, manual balances with a reason and the outstanding liability"
 msgstr ""
 "Un registro contabile completo, saldi manuali con un motivo e la passività "
 "in sospeso"
 
-#: includes/Core/lite-pro-modules.php:430
+#: includes/Core/lite-pro-modules.php:443
 msgid ""
 "Partial refunds give each card its share; refunded card purchases disable "
 "their cards"
@@ -7597,15 +7635,15 @@ msgstr ""
 "Duplica i gateway Polar, Paddle, Dodo Payments e Creem per un secondo "
 "account ed etichetta ogni gateway Stackless in EDD."
 
-#: includes/Modules/GatewayTools/Module.php:89
+#: includes/Modules/GatewayTools/Module.php:100
 msgid "Added by Stackless for EDD."
 msgstr "Aggiunto da Stackless for EDD."
 
-#: includes/Modules/GatewayTools/Module.php:90
+#: includes/Modules/GatewayTools/Module.php:101
 msgid "A copy with its own account and settings."
 msgstr "Una copia con il proprio account e le proprie impostazioni."
 
-#: includes/Modules/GatewayTools/Module.php:91
+#: includes/Modules/GatewayTools/Module.php:102
 msgid ""
 "Badge label for the new copy (optional, for example “EU account”). It starts "
 "switched off; connect it from its settings."
@@ -7613,12 +7651,12 @@ msgstr ""
 "Etichetta del badge per la nuova copia (facoltativa, ad esempio “Account "
 "UE”). Parte disattivata; collegala dalle sue impostazioni."
 
-#: includes/Modules/GatewayTools/Module.php:92
+#: includes/Modules/GatewayTools/Module.php:103
 msgid "Badge label for this copy. Leave it empty to show “Copy N”."
 msgstr ""
 "Etichetta del badge per questa copia. Lasciala vuota per mostrare “Copia N”."
 
-#: includes/Modules/GatewayTools/Module.php:93
+#: includes/Modules/GatewayTools/Module.php:104
 msgid ""
 "Remove this copy and its saved settings? This only works while it has no "
 "orders or subscriptions."
@@ -7626,12 +7664,12 @@ msgstr ""
 "Rimuovere questa copia e le sue impostazioni salvate? Funziona solo finché "
 "non ha ordini o abbonamenti."
 
-#: includes/Modules/GatewayTools/Module.php:94
+#: includes/Modules/GatewayTools/Module.php:105
 msgid "That did not work. Reload the page and try again."
 msgstr "Non ha funzionato. Ricarica la pagina e riprova."
 
 #. translators: 1: gateway name, 2: link to the original gateway
-#: includes/Modules/GatewayTools/Module.php:155
+#: includes/Modules/GatewayTools/Module.php:166
 #, php-format
 msgid ""
 "This is a copy of %1$s with its own account, keys, webhook URL and orders. "
@@ -7640,24 +7678,24 @@ msgstr ""
 "Questa è una copia di %1$s con il proprio account, chiavi, URL del webhook e "
 "ordini. %2$s"
 
-#: includes/Modules/GatewayTools/Module.php:157
+#: includes/Modules/GatewayTools/Module.php:168
 msgid "Open the original"
 msgstr "Apri l’originale"
 
-#: includes/Modules/GatewayTools/Module.php:159
+#: includes/Modules/GatewayTools/Module.php:170
 msgid "Rename badge"
 msgstr "Rinomina badge"
 
-#: includes/Modules/GatewayTools/Module.php:161
+#: includes/Modules/GatewayTools/Module.php:172
 msgid "Has orders, so it cannot be removed. Switch it off instead."
 msgstr "Ha ordini, quindi non può essere rimossa. Disattivala invece."
 
-#: includes/Modules/GatewayTools/Module.php:162
+#: includes/Modules/GatewayTools/Module.php:173
 msgid "Remove copy"
 msgstr "Rimuovi copia"
 
 #. translators: %s: gateway name
-#: includes/Modules/GatewayTools/Module.php:168
+#: includes/Modules/GatewayTools/Module.php:179
 #, php-format
 msgid ""
 "Take payments with a second %s account: each copy has its own keys, webhook "
@@ -7666,19 +7704,19 @@ msgstr ""
 "Accetta pagamenti con un secondo account %s: ogni copia ha le proprie "
 "chiavi, URL del webhook, badge e ordini e parte disattivata."
 
-#: includes/Modules/GatewayTools/Module.php:174
+#: includes/Modules/GatewayTools/Module.php:185
 msgid "Rename"
 msgstr "Rinomina"
 
-#: includes/Modules/GatewayTools/Module.php:177
+#: includes/Modules/GatewayTools/Module.php:188
 msgid "Duplicate this gateway"
 msgstr "Duplica questo gateway"
 
-#: includes/Modules/GatewayTools/Module.php:185
+#: includes/Modules/GatewayTools/Module.php:196
 msgid "You are not allowed to change payment gateways."
 msgstr "Non hai il permesso di modificare i gateway di pagamento."
 
-#: includes/Modules/GatewayTools/Module.php:206
+#: includes/Modules/GatewayTools/Module.php:217
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:94
 msgid "Unknown action."
 msgstr "Azione sconosciuta."

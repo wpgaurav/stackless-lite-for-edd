@@ -75,6 +75,17 @@ final class Module extends BaseModule
         wp_add_inline_script('stackless-edd-gateway_tools-admin', 'window.stacklessEddGatewayTools=' . wp_json_encode(self::config()) . ';', 'before');
     }
 
+    /**
+     * The marker every Stackless gateway carries in its admin label, "(Stackless)" unless a
+     * white-labeled site renamed the plugin (the labels are translated strings).
+     */
+    public static function marker(): string
+    {
+        /** @param string $marker */
+        $marker = (string) apply_filters('stackless_edd_gateway_marker', '(Stackless)');
+        return $marker !== '' ? $marker : '(Stackless)';
+    }
+
     /** @return array<string,mixed> */
     private static function config(): array
     {
@@ -82,7 +93,7 @@ final class Module extends BaseModule
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'action' => self::AJAX,
             'nonce' => wp_create_nonce(self::AJAX),
-            'marker' => '(Stackless)',
+            'marker' => self::marker(),
             'label' => __('Stackless', 'stackless-lite-edd'),
             'gateways' => (object) self::stacklessTitles(),
             'i18n' => [
@@ -107,7 +118,7 @@ final class Module extends BaseModule
         $titles = [];
         foreach (Gateways::all() as $id => $gateway) {
             // Every gateway Stackless adds carries the marker in its admin label.
-            if (strpos($gateway->adminLabel(), '(Stackless)') === false) {
+            if (strpos($gateway->adminLabel(), self::marker()) === false) {
                 continue;
             }
             $title = trim(wp_strip_all_tags($gateway->checkoutLabel()));

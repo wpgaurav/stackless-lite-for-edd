@@ -94,10 +94,14 @@ final class SettingsPage
         });
         add_filter('plugin_row_meta', function ($meta, $file) {
             if ($file === plugin_basename(STACKLESS_EDD_PLUGIN_FILE)) {
-                $meta[] = Documentation::link('dashboard');
+                $docs = Documentation::link('dashboard');
+                if ($docs !== '') {
+                    $meta[] = $docs;
+                }
                 // Pro's changelog; Lite's lives in its WordPress.org listing.
-                if (!defined('STACKLESS_EDD_LITE')) {
-                    $meta[] = '<a href="' . esc_url(Documentation::CHANGELOG) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Changelog', 'stackless-lite-edd') . '<span class="screen-reader-text"> ' . esc_html__('(opens in a new tab)', 'stackless-lite-edd') . '</span></a>';
+                $changelog = Documentation::changelogUrl();
+                if (!defined('STACKLESS_EDD_LITE') && $changelog !== '') {
+                    $meta[] = '<a href="' . esc_url($changelog) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Changelog', 'stackless-lite-edd') . '<span class="screen-reader-text"> ' . esc_html__('(opens in a new tab)', 'stackless-lite-edd') . '</span></a>';
                 }
             }
             return $meta;
@@ -494,7 +498,11 @@ final class SettingsPage
         echo '<div class="stackless-panel">';
         echo '<div class="stackless-panel__head"><span class="stackless-card__icon">' . Icons::svg(Icons::forModule($module->id(), $module->group()), 22) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
         echo '<div><h2>' . esc_html($module->title()) . '</h2><p>' . esc_html($module->description()) . '</p></div>';
-        echo '<p class="stackless-panel__docs">' . Icons::svg('book', 16) . Documentation::link($module->id(), sprintf(/* translators: %s: module name */ __('How to set up %s', 'stackless-lite-edd'), $module->title())) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- local SVG; link escaped in Documentation::link().
+        $docs = Documentation::link($module->id(), sprintf(/* translators: %s: module name */ __('How to set up %s', 'stackless-lite-edd'), $module->title()));
+        if ($docs !== '') {
+            echo '<p class="stackless-panel__docs">' . Icons::svg('book', 16) . $docs . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- local SVG; link escaped in Documentation::link().
+        }
+        echo '</div>';
         echo '<form method="post" action="" class="stackless-form">';
         wp_nonce_field('stackless_edd_settings', 'stackless_edd_settings_nonce');
         echo '<input type="hidden" name="stackless_edd_module" value="' . esc_attr($module->id()) . '">';

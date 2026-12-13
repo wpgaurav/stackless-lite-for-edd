@@ -336,6 +336,19 @@ return [
             __('Store-at-a-glance numbers and guidance while you work', 'stackless-lite-edd'),
         ],
     ],
+    'white-label' => [
+        'title' => __('White label', 'stackless-lite-edd'),
+        'description' => __('Your agency\'s name, icon and links on every admin screen, and a cleaner EDD admin for the client sites you hand over.', 'stackless-lite-edd'),
+        'docs' => 'store-tools/white-label',
+        'group' => 'admin',
+        'icon' => 'wand',
+        'features' => [
+            __('Your brand name, menu label, icon, author and links in place of Stackless', 'stackless-lite-edd'),
+            __('Named admins keep the module dashboard, license and branding to themselves', 'stackless-lite-edd'),
+            __('One branding for every client site from wp-config.php', 'stackless-lite-edd'),
+            __('A Downloads menu with your label and icon, without EDD\'s extensions, promotions and Help tabs', 'stackless-lite-edd'),
+        ],
+    ],
     'fluent-crm' => [
         'title' => __('FluentCRM', 'stackless-lite-edd'),
         'description' => __('Connect Stackless to FluentCRM: triggers, tags and lists for subscriptions, licenses, invoices and quotes, plus email smart codes.', 'stackless-lite-edd'),

@@ -59,6 +59,13 @@ final class Documentation
     private const GUIDES = [
     ];
 
+    /** The changelog page, '' when a white-labeled site hides it. */
+    public static function changelogUrl(): string
+    {
+        /** @param string $url Changelog URL; return '' to hide every changelog link. */
+        return (string) apply_filters('stackless_edd_changelog_url', self::CHANGELOG);
+    }
+
     public static function url(string $key = ''): string
     {
         $page = self::PAGES[$key] ?? '';
@@ -97,6 +104,11 @@ final class Documentation
         if (isset($guides[$key]) && is_string($guides[$key]) && $guides[$key] !== '') {
             $url = (string) apply_filters('stackless_edd_documentation_url', self::DOCS . '/' . $guides[$key] . '/', $key . '_guide');
             $links[] = self::anchor($url, __('Step-by-step guide', 'stackless-lite-edd'));
+        }
+        // The stackless_edd_documentation_url filter may return '' to hide a link.
+        $links = array_values(array_filter($links));
+        if (!$links) {
+            return '';
         }
         if ($separator === '') {
             return '<span class="stackless-help__link">' . implode('</span><span class="stackless-help__link">', $links) . '</span>';
@@ -292,8 +304,12 @@ final class Documentation
         }
     }
 
-        private static function anchor(string $url, string $label, string $class = ''): string
+    /** An escaped new-tab link, or '' when $url is empty (a white-labeled site without docs). */
+    private static function anchor(string $url, string $label, string $class = ''): string
     {
+        if ($url === '') {
+            return '';
+        }
         return sprintf(
             '<a href="%s" class="stackless-docs-link%s" target="_blank" rel="noopener noreferrer">%s<span class="screen-reader-text"> %s</span></a>',
             esc_url($url),
