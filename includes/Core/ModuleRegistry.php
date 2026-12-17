@@ -8,6 +8,12 @@ final class ModuleRegistry
 {
     public const OPTION = 'stackless_edd_enabled_modules';
 
+    /** Module id => true while switching it on failed in setup (tables). Cleared once it switches on. */
+    public const TOGGLE_FAILURES = 'stackless_edd_toggle_failures';
+
+    /** @var int Depth of withLock() in this request: a module installing under the lock may switch itself on. */
+    private $lockDepth = 0;
+
     /** @var array<string, Module> */
     private $modules = [];
 
@@ -74,7 +80,50 @@ final class ModuleRegistry
      */
     public function setEnabled(array $ids): void
     {
-        update_option(self::OPTION, self::mergeEnabled(get_option(self::OPTION, null), $ids, array_keys($this->modules)));
+        $this->withLock(function () use ($ids): array {
+            $this->saveList(self::mergeEnabled(get_option(self::OPTION, null), $ids, array_keys($this->modules)));
+            return $ids;
+        });
+    }
+
+    /** update_option() returns false both for "unchanged" and for a failed write: tell them apart. */
+    private function saveList(array $ids): void
+    {
+        if (!update_option(self::OPTION, $ids) && get_option(self::OPTION, null) !== $ids) {
+            throw new \RuntimeException('The enabled modules list was not saved.');
+        }
+    }
+
+    /**
+     * Runs a read-merge-save of the module list under a MySQL/MariaDB advisory lock named for this
+     * site's database and options table, so two dashboard toggles (or a toggle and an upgrade) never
+     * overwrite each other. The connection owns the lock: a request that dies releases it.
+     *
+     * @template T
+     * @param callable(): T $write
+     * @return T
+     */
+    private function withLock(callable $write)
+    {
+        global $wpdb;
+        if ($this->lockDepth > 0) {
+            return $write();
+        }
+        $key = 'stackless_edd_modules_' . md5((isset($wpdb->dbname) ? (string) $wpdb->dbname : '') . ':' . (string) $wpdb->options);
+        if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $key)) !== 1) {
+            throw new \RuntimeException('The enabled modules list is busy.');
+        }
+        $this->lockDepth++;
+        try {
+            // Drop what this request cached before it waited: another request may have saved since.
+            foreach (['alloptions', 'notoptions', self::OPTION, self::TOGGLE_FAILURES] as $name) {
+                wp_cache_delete($name, 'options');
+            }
+            return $write();
+        } finally {
+            $this->lockDepth--;
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $key));
+        }
     }
 
     /**
@@ -93,23 +142,99 @@ final class ModuleRegistry
     }
 
     /**
-     * Switch one module on or off against the freshly stored list, so two toggles sent at
-     * the same time each change only their own module instead of overwriting each other.
+     * Switch one module on or off against the freshly stored list, under the module-list lock, so two
+     * toggles sent at the same time each change only their own module. Switching on also switches on
+     * the modules it needs. With $install (the dashboard), each module being switched on is installed
+     * and its tables verified (Installer::install()) before its id is saved, so a module whose setup
+     * failed stays off and is never booted against missing tables.
      *
      * @return string[] enabled module ids after the change
+     * @throws \DomainException When the module is unknown, paused by a conflicting plugin or its setup failed (message for the owner).
+     * @throws \RuntimeException When the list is busy or could not be saved.
      */
-    public function setModuleEnabled(string $id, bool $on): array
+    public function setModuleEnabled(string $id, bool $on, bool $install = false): array
     {
-        // Another request may have saved since this one loaded its options: drop the
-        // request's cached copy and read the current value right before writing.
-        wp_cache_delete('alloptions', 'options');
-        wp_cache_delete('notoptions', 'options');
-        wp_cache_delete(self::OPTION, 'options');
-        $stored = get_option(self::OPTION, null);
-        $ids = is_array($stored) ? array_values(array_filter(array_map('strval', $stored))) : $this->enabledIds();
-        $ids = $on ? array_values(array_unique(array_merge($ids, self::withDependencies($id, $this->dependencyMap())))) : array_values(array_diff($ids, [$id]));
-        $this->setEnabled($ids);
-        return $this->enabledIds();
+        if (!$this->get($id)) {
+            throw new \DomainException(__('Unknown module.', 'stackless-lite-edd'));
+        }
+        return $this->withLock(function () use ($id, $on, $install): array {
+            $stored = get_option(self::OPTION, null);
+            $ids = is_array($stored) ? array_values(array_filter(array_map('strval', $stored))) : $this->enabledIds();
+            $failures = get_option(self::TOGGLE_FAILURES, []);
+            $failures = is_array($failures) ? $failures : [];
+            $adding = [];
+            if ($on) {
+                $adding = array_values(array_diff(self::withDependencies($id, $this->dependencyMap()), $ids));
+                if ($install) {
+                    foreach ($adding as $addId) {
+                        $this->validateActivation($addId);
+                    }
+                    // Dependencies first (withDependencies lists the module before what it needs), so a
+                    // module never installs against a missing dependency's tables.
+                    foreach (array_reverse($adding) as $addId) {
+                        $module = $this->get($addId);
+                        if (!$module) {
+                            continue;
+                        }
+                        try {
+                            Installer::install($module);
+                        } catch (\Throwable $error) {
+                            $failures[$addId] = true;
+                            update_option(self::TOGGLE_FAILURES, $failures, false);
+                            Logger::log($addId, 'Install failed: ' . $error->getMessage(), 'error');
+                            throw new \DomainException(self::setupError($module->title()));
+                        }
+                    }
+                }
+                if ($install && $adding) {
+                    // A module may change the list while it installs (White label switches itself on):
+                    // merge into what is stored now, not what was read before installing.
+                    wp_cache_delete(self::OPTION, 'options');
+                    wp_cache_delete('alloptions', 'options');
+                    $stored = get_option(self::OPTION, null);
+                    $ids = is_array($stored) ? array_values(array_filter(array_map('strval', $stored))) : $ids;
+                }
+                $ids = array_values(array_unique(array_merge($ids, $adding, [$id])));
+            } else {
+                $ids = array_values(array_diff($ids, [$id]));
+            }
+            $this->saveList(self::mergeEnabled($stored, $ids, array_keys($this->modules)));
+            $cleared = array_intersect_key($failures, array_flip(array_merge($adding, [$id])));
+            if ($on && $cleared) {
+                update_option(self::TOGGLE_FAILURES, array_diff_key($failures, $cleared), false);
+            }
+            return array_values(array_intersect($ids, array_keys($this->modules)));
+        });
+    }
+
+    /** Refuses a module a conflicting plugin pauses, before anything is installed or saved. */
+    private function validateActivation(string $id): void
+    {
+        $module = $this->get($id);
+        if (!$module) {
+            throw new \DomainException(__('Unknown module.', 'stackless-lite-edd'));
+        }
+        /** This filter is documented in bootOne(). */
+        $conflicts = (array) apply_filters('stackless_edd_module_conflicts', $module->conflicts(), $id);
+        $conflict = ConflictGuard::firstActive($conflicts);
+        if ($conflict !== null) {
+            /* translators: %s: plugin name */
+            throw new \DomainException(sprintf(__('Paused because %s is active and does the same job.', 'stackless-lite-edd'), $conflict));
+        }
+    }
+
+    private static function setupError(string $title): string
+    {
+        /* translators: %s: module title */
+        return sprintf(__('Setup of %s failed, so it stays off. See Downloads → Tools → Debug Log (stackless-edd-*), then switch it on again to retry.', 'stackless-lite-edd'), $title);
+    }
+
+    /** Why a switched-off module could not be switched on last time, or null. */
+    public function setupFailure(string $id): ?string
+    {
+        $failures = get_option(self::TOGGLE_FAILURES, []);
+        $module = $this->get($id);
+        return $module && is_array($failures) && !empty($failures[$id]) ? self::setupError($module->title()) : null;
     }
 
     /** @return array<string, string[]> module id => ids of the modules it needs */

@@ -4,7 +4,7 @@ Tags: easy digital downloads, stripe, paypal, wishlist, pay what you want
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +167,12 @@ No. Data is kept unless you define `STACKLESS_EDD_REMOVE_ALL_DATA` as `true` in 
 From gauravtiwari.org, without a license key. Updates show up on Dashboard → Updates like any other plugin, and each package is checked against its published SHA-256 checksum before it installs.
 
 == Changelog ==
+
+= 2.6.1 =
+* Fixed: switching several modules on or off at the same moment keeps every change. Before, all but one could be lost.
+* Fixed: a module switch installs the module and checks its tables before saving it as on. If setup fails, the module stays off and its card says why and how to retry.
+* Fixed: a module whose install keeps failing no longer slows every storefront page.
+* Fixed: payment alert emails are claimed atomically, so two failures arriving together send one alert.
 
 = 2.6.0 =
 * New: the Dashboard lists White label, the Stackless module that puts an agency's name, icon and links in place of Stackless on client sites.

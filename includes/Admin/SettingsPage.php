@@ -195,23 +195,18 @@ final class SettingsPage
         }
         $on = !empty($_POST['enabled']) && $_POST['enabled'] !== 'false';
         $before = $this->modules->enabledIds();
-        // Change only this module's entry (and, switching on, the modules it needs), re-read right
-        // before the write (concurrent toggles).
-        $ids = $this->modules->setModuleEnabled($id, $on);
-        update_option('stackless_edd_flush_rewrite', 1);
-        // Run install() for modules switched on for the first time (tables, schedules).
-        $added = array_values(array_diff($ids, $before));
-        foreach ($on ? array_unique(array_merge($added, [$id])) : [] as $addedId) {
-            $addedModule = $this->modules->get($addedId);
-            if (!$addedModule) {
-                continue;
-            }
-            try {
-                $addedModule->install();
-            } catch (\Throwable $e) {
-                \StacklessEDD\Core\Logger::log($addedId, 'Install failed: ' . $e->getMessage(), 'error');
-            }
+        // Under the module-list lock: install (tables verified) every module being switched on, then save
+        // only this module's entry and the modules it needs. A failed setup leaves everything off (409).
+        try {
+            $ids = $this->modules->setModuleEnabled($id, $on, true);
+        } catch (\DomainException $error) {
+            wp_send_json_error(['message' => $error->getMessage(), 'cards' => [$id => ['enabled' => false, 'settingsUrl' => '', 'note' => $error->getMessage()]]], 409);
+        } catch (\Throwable $error) {
+            \StacklessEDD\Core\Logger::log($id, 'Toggle failed: ' . $error->getMessage(), 'error');
+            wp_send_json_error(['message' => __('Could not save. Another change may be in progress: reload the page and try again.', 'stackless-lite-edd')], 503);
         }
+        update_option('stackless_edd_flush_rewrite', 1);
+        $added = array_values(array_diff($ids, $before));
         // Every card whose switch or "Needs …" note changed, so the dashboard is right without a reload.
         $cards = [];
         foreach ($this->modules->all() as $cardId => $cardModule) {
@@ -321,7 +316,7 @@ final class SettingsPage
         $all = $this->modules->all();
         $enabled = count($this->modules->enabledIds());
         echo '<div class="wrap stackless-admin stackless-screen stackless-dashboard">';
-        UI::header(['title' => __('Stackless', 'stackless-lite-edd'), 'description' => __('You don\'t need any other add-ons for Easy Digital Downloads. Switch on only what you use; switched-off modules load no code.', 'stackless-lite-edd'), 'docs' => 'dashboard']);
+        UI::header(['title' => __('Stackless', 'stackless-lite-edd'), 'description' => __('You don\'t need any other add-ons for Easy Digital Downloads. Switch on only what you use: switched-off modules start none of their features.', 'stackless-lite-edd'), 'docs' => 'dashboard']);
         $this->notices();
 
         echo '<div class="stackless-toolbar">';
@@ -363,7 +358,7 @@ final class SettingsPage
     {
         $on = $this->modules->isEnabled($id);
         $needs = $this->modules->dependencyNote($id, $this->modules->enabledIds());
-        $blocked = $on ? ($needs ?? $this->modules->blockedReason($id)) : null;
+        $blocked = $on ? ($needs ?? $this->modules->blockedReason($id)) : $this->modules->setupFailure($id);
         $settings = $on && $module->settingsFields() ? self::url($id) : '';
         $switchId = 'stackless-switch-' . $id;
         printf(
@@ -388,7 +383,7 @@ final class SettingsPage
         echo '<p class="stackless-card__desc">' . esc_html($module->description()) . '</p>';
         echo '<div class="stackless-card__foot">';
         if ($blocked) {
-            echo '<span class="stackless-card__blocked"' . ($needs ? ' data-needs' : '') . '>' . Icons::svg('info-circle', 16) . esc_html($blocked) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+            echo '<span class="stackless-card__blocked"' . ($needs ? ' data-needs' : '') . (!$on ? ' data-setup' : '') . '>' . Icons::svg('info-circle', 16) . esc_html($blocked) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
         }
         echo Documentation::link($id, __('Docs', 'stackless-lite-edd'), 'stackless-card__docs'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
         $screen = $module->screenUrl();

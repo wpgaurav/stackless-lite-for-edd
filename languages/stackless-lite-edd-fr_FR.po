@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for EDD 2.6.0\n"
+"Project-Id-Version: Stackless Lite for EDD 2.6.1\n"
 "Report-Msgid-Bugs-To: https://gauravtiwari.org/support/\n"
-"POT-Creation-Date: 2026-12-13T13:52:32+00:00\n"
+"POT-Creation-Date: 2026-12-17T17:16:36+00:00\n"
 "PO-Revision-Date: 2026-12-13 19:30+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: French (France)\n"
@@ -140,7 +140,7 @@ msgstr "Texte du bouton"
 msgid "Renames the purchase button for this download only."
 msgstr "Renomme le bouton d’achat pour ce téléchargement uniquement."
 
-#: includes/Admin/Documentation.php:203 includes/Admin/SettingsPage.php:271
+#: includes/Admin/Documentation.php:203 includes/Admin/SettingsPage.php:266
 #: includes/Modules/AirwallexGateway/Module.php:137
 #: includes/Modules/BraintreeGateway/Gateway.php:159
 #: includes/Modules/ExtraEnhancements/Module.php:65
@@ -279,7 +279,7 @@ msgstr "Plus"
 
 #: includes/Admin/DownloadTabs.php:227 includes/Admin/SettingsPage.php:114
 #: includes/Admin/SettingsPage.php:115 includes/Admin/SettingsPage.php:122
-#: includes/Admin/SettingsPage.php:324 includes/Admin/UI.php:377
+#: includes/Admin/SettingsPage.php:319 includes/Admin/UI.php:377
 #: includes/Modules/GatewayTools/Module.php:97
 msgid "Stackless"
 msgstr "Stackless"
@@ -288,8 +288,8 @@ msgstr "Stackless"
 msgid "(has settings)"
 msgstr "(a des réglages)"
 
-#: includes/Admin/SettingsPage.php:92 includes/Admin/SettingsPage.php:478
-#: includes/Admin/SettingsPage.php:479 includes/Admin/SettingsPage.php:481
+#: includes/Admin/SettingsPage.php:92 includes/Admin/SettingsPage.php:473
+#: includes/Admin/SettingsPage.php:474 includes/Admin/SettingsPage.php:476
 msgid "Modules"
 msgstr "Modules"
 
@@ -301,29 +301,29 @@ msgstr "Journal des modifications"
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: includes/Admin/SettingsPage.php:133 includes/Admin/SettingsPage.php:408
-#: includes/Admin/SettingsPage.php:448 includes/Admin/UI.php:284
+#: includes/Admin/SettingsPage.php:133 includes/Admin/SettingsPage.php:403
+#: includes/Admin/SettingsPage.php:443 includes/Admin/UI.php:284
 #: includes/Admin/UI.php:361
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/Admin/SettingsPage.php:135 includes/Admin/SettingsPage.php:607
+#: includes/Admin/SettingsPage.php:135 includes/Admin/SettingsPage.php:602
 #: includes/Admin/UI.php:364 includes/Modules/ServiceProducts/Module.php:61
 msgid "Emails"
 msgstr "E-mails"
 
-#: includes/Admin/SettingsPage.php:138 includes/Admin/SettingsPage.php:531
+#: includes/Admin/SettingsPage.php:138 includes/Admin/SettingsPage.php:526
 #: includes/Admin/UI.php:367 includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr "Licence"
 
-#: includes/Admin/SettingsPage.php:169 includes/Admin/SettingsPage.php:332
-#: includes/Admin/SettingsPage.php:649
+#: includes/Admin/SettingsPage.php:169 includes/Admin/SettingsPage.php:327
+#: includes/Admin/SettingsPage.php:644
 msgid "On"
 msgstr "Activé"
 
-#: includes/Admin/SettingsPage.php:170 includes/Admin/SettingsPage.php:332
-#: includes/Admin/SettingsPage.php:649
+#: includes/Admin/SettingsPage.php:170 includes/Admin/SettingsPage.php:327
+#: includes/Admin/SettingsPage.php:644
 #: includes/Modules/BraintreeGateway/Gateway.php:170
 msgid "Off"
 msgstr "Désactivé"
@@ -345,7 +345,7 @@ msgid "%s is off."
 msgstr "%s est désactivé."
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:177 includes/Admin/SettingsPage.php:338
+#: includes/Admin/SettingsPage.php:177 includes/Admin/SettingsPage.php:333
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr "%1$d sur %2$d activés"
@@ -358,126 +358,135 @@ msgstr "Copié"
 msgid "You are not allowed to change modules."
 msgstr "Vous n’êtes pas autorisé à modifier les modules."
 
-#: includes/Admin/SettingsPage.php:194
+#: includes/Admin/SettingsPage.php:194 includes/Core/ModuleRegistry.php:158
+#: includes/Core/ModuleRegistry.php:215
 msgid "Unknown module."
 msgstr "Module inconnu."
 
+#: includes/Admin/SettingsPage.php:206
+msgid ""
+"Could not save. Another change may be in progress: reload the page and try "
+"again."
+msgstr ""
+"Enregistrement impossible. Une autre modification est peut-être en cours : "
+"rechargez la page et réessayez."
+
 #. translators: %s: comma-separated module names
-#: includes/Admin/SettingsPage.php:239
+#: includes/Admin/SettingsPage.php:234
 #, php-format
 msgid "Also switched on %s, which this module needs."
 msgstr "%s, dont ce module a besoin, a aussi été activé."
 
-#: includes/Admin/SettingsPage.php:269 includes/Core/lite-pro-modules.php:18
+#: includes/Admin/SettingsPage.php:264 includes/Core/lite-pro-modules.php:18
 #: includes/Modules/RazorpayGateway/Module.php:140
 msgid "Subscriptions"
 msgstr "Abonnements"
 
-#: includes/Admin/SettingsPage.php:270
+#: includes/Admin/SettingsPage.php:265
 #: includes/Modules/PayPalGateway/Module.php:141
 msgid "Payments"
 msgstr "Paiements"
 
-#: includes/Admin/SettingsPage.php:272
+#: includes/Admin/SettingsPage.php:267
 msgid "Sales & invoices"
 msgstr "Ventes et factures"
 
-#: includes/Admin/SettingsPage.php:273
+#: includes/Admin/SettingsPage.php:268
 msgid "Currency"
 msgstr "Devise"
 
-#: includes/Admin/SettingsPage.php:274
+#: includes/Admin/SettingsPage.php:269
 msgid "Access & licensing"
 msgstr "Accès et licences"
 
-#: includes/Admin/SettingsPage.php:275
+#: includes/Admin/SettingsPage.php:270
 msgid "Catalog"
 msgstr "Catalogue"
 
-#: includes/Admin/SettingsPage.php:276
+#: includes/Admin/SettingsPage.php:271
 msgid "Store tools"
 msgstr "Outils de la boutique"
 
-#: includes/Admin/SettingsPage.php:277
+#: includes/Admin/SettingsPage.php:272
 #: includes/Modules/EddOptimizer/Module.php:54
 msgid "Admin"
 msgstr "Administration"
 
-#: includes/Admin/SettingsPage.php:304
+#: includes/Admin/SettingsPage.php:299
 msgid "Settings saved."
 msgstr "Réglages enregistrés."
 
-#: includes/Admin/SettingsPage.php:324
+#: includes/Admin/SettingsPage.php:319
 msgid ""
 "You don't need any other add-ons for Easy Digital Downloads. Switch on only "
-"what you use; switched-off modules load no code."
+"what you use: switched-off modules start none of their features."
 msgstr ""
-"Vous n’avez besoin d’aucune autre extension pour Easy Digital Downloads. "
-"Activez uniquement ce que vous utilisez ; les modules désactivés ne chargent "
-"aucun code."
+"Vous n'avez besoin d'aucun autre module complémentaire pour Easy Digital "
+"Downloads. Activez uniquement ce que vous utilisez : les modules désactivés "
+"ne lancent aucune de leurs fonctionnalités."
 
-#: includes/Admin/SettingsPage.php:328 includes/Admin/SettingsPage.php:329
+#: includes/Admin/SettingsPage.php:323 includes/Admin/SettingsPage.php:324
 msgid "Search modules"
 msgstr "Rechercher des modules"
 
-#: includes/Admin/SettingsPage.php:330
+#: includes/Admin/SettingsPage.php:325
 msgid "Filter modules"
 msgstr "Filtrer les modules"
 
-#: includes/Admin/SettingsPage.php:332
+#: includes/Admin/SettingsPage.php:327
 msgid "All"
 msgstr "Tous"
 
-#: includes/Admin/SettingsPage.php:358
+#: includes/Admin/SettingsPage.php:353
 msgid "No modules match your search."
 msgstr "Aucun module ne correspond à votre recherche."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:385
+#: includes/Admin/SettingsPage.php:380
 #, php-format
 msgid "Enable %s"
 msgstr "Activer %s"
 
-#: includes/Admin/SettingsPage.php:393 includes/Admin/UI.php:401
+#: includes/Admin/SettingsPage.php:388 includes/Admin/UI.php:401
 msgid "Docs"
 msgstr "Docs"
 
-#: includes/Admin/SettingsPage.php:401
+#: includes/Admin/SettingsPage.php:396
 #: includes/Modules/PayPalGateway/Disputes.php:112
 msgid "Open"
 msgstr "Ouvrir"
 
-#: includes/Admin/SettingsPage.php:448
+#: includes/Admin/SettingsPage.php:443
 msgid "Configure the modules you have switched on."
 msgstr "Configurez les modules que vous avez activés."
 
-#: includes/Admin/SettingsPage.php:452
+#: includes/Admin/SettingsPage.php:447
 msgid "No settings yet"
 msgstr "Aucun réglage pour l’instant"
 
-#: includes/Admin/SettingsPage.php:452 includes/Admin/SettingsPage.php:487
+#: includes/Admin/SettingsPage.php:447 includes/Admin/SettingsPage.php:482
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr "Activez un module depuis le tableau de bord pour le configurer ici."
 
-#: includes/Admin/SettingsPage.php:452 includes/Admin/SettingsPage.php:624
+#: includes/Admin/SettingsPage.php:447 includes/Admin/SettingsPage.php:619
 msgid "Open Dashboard"
 msgstr "Ouvrir le tableau de bord"
 
-#: includes/Admin/SettingsPage.php:489
+#: includes/Admin/SettingsPage.php:484
 msgid "That module is switched off or has no settings."
 msgstr "Ce module est désactivé ou n’a aucun réglage."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:501
+#: includes/Admin/SettingsPage.php:496
 #, php-format
 msgid "How to set up %s"
 msgstr "Comment configurer %s"
 
-#: includes/Admin/SettingsPage.php:519 includes/Admin/SettingsPage.php:618
+#: includes/Admin/SettingsPage.php:514 includes/Admin/SettingsPage.php:613
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: includes/Admin/SettingsPage.php:531
+#: includes/Admin/SettingsPage.php:526
 msgid ""
 "Activate your license for automatic updates and support. Every feature works "
 "without it."
@@ -485,26 +494,26 @@ msgstr ""
 "Activez votre licence pour les mises à jour automatiques et l’assistance. "
 "Toutes les fonctionnalités marchent sans elle."
 
-#: includes/Admin/SettingsPage.php:546
+#: includes/Admin/SettingsPage.php:541
 msgid ""
 "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 "Activez le module Licence et mises à jour dans le tableau de bord pour gérer "
 "votre licence."
 
-#: includes/Admin/SettingsPage.php:560
+#: includes/Admin/SettingsPage.php:555
 msgid "Enable"
 msgstr "Activer"
 
-#: includes/Admin/SettingsPage.php:560
+#: includes/Admin/SettingsPage.php:555
 msgid "Send this email"
 msgstr "Envoyer cet e-mail"
 
-#: includes/Admin/SettingsPage.php:563
+#: includes/Admin/SettingsPage.php:558
 msgid "Recipients"
 msgstr "Destinataires"
 
-#: includes/Admin/SettingsPage.php:563
+#: includes/Admin/SettingsPage.php:558
 msgid ""
 "Comma-separated. Empty uses the admin notification emails from Downloads → "
 "Settings → Emails."
@@ -513,23 +522,23 @@ msgstr ""
 "l’administrateur de Téléchargements → Réglages → E-mails."
 
 #. translators: %s: list of placeholders
-#: includes/Admin/SettingsPage.php:568
+#: includes/Admin/SettingsPage.php:563
 #, php-format
 msgid "Leave empty for the default. Placeholders: %s"
 msgstr "Laissez vide pour la valeur par défaut. Variables : %s"
 
-#: includes/Admin/SettingsPage.php:569
+#: includes/Admin/SettingsPage.php:564
 msgid "Subject"
 msgstr "Objet"
 
-#: includes/Admin/SettingsPage.php:570
+#: includes/Admin/SettingsPage.php:565
 #: includes/Modules/CheckoutEnhancements/Admin.php:58
 #: includes/Modules/PayWhatYouLike/Module.php:56
 #: includes/Modules/ServiceProducts/Module.php:51
 msgid "Heading"
 msgstr "Titre"
 
-#: includes/Admin/SettingsPage.php:607
+#: includes/Admin/SettingsPage.php:602
 msgid ""
 "Every email the modules you switched on can send. They use your EDD email "
 "template."
@@ -537,15 +546,15 @@ msgstr ""
 "Tous les e-mails que les modules activés peuvent envoyer. Ils utilisent "
 "votre modèle d’e-mail EDD."
 
-#: includes/Admin/SettingsPage.php:612
+#: includes/Admin/SettingsPage.php:607
 msgid "All emails"
 msgstr "Tous les e-mails"
 
-#: includes/Admin/SettingsPage.php:624
+#: includes/Admin/SettingsPage.php:619
 msgid "No emails yet"
 msgstr "Aucun e-mail pour l’instant"
 
-#: includes/Admin/SettingsPage.php:624
+#: includes/Admin/SettingsPage.php:619
 msgid ""
 "Switch on a module that sends email (Subscriptions, Software Licensing, "
 "Invoices, Quotes) to manage its emails here."
@@ -553,25 +562,25 @@ msgstr ""
 "Activez un module qui envoie des e-mails (Abonnements, Licences logicielles, "
 "Factures, Devis) pour gérer ses e-mails ici."
 
-#: includes/Admin/SettingsPage.php:640
+#: includes/Admin/SettingsPage.php:635
 msgid "Email"
 msgstr "E-mail"
 
-#: includes/Admin/SettingsPage.php:640
+#: includes/Admin/SettingsPage.php:635
 msgid "Module"
 msgstr "Module"
 
-#: includes/Admin/SettingsPage.php:640
+#: includes/Admin/SettingsPage.php:635
 msgid "Recipient"
 msgstr "Destinataire"
 
-#: includes/Admin/SettingsPage.php:640
+#: includes/Admin/SettingsPage.php:635
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:39
 #: includes/Modules/StripeGateway/Admin.php:213
 msgid "Status"
 msgstr "Statut"
 
-#: includes/Admin/SettingsPage.php:640
+#: includes/Admin/SettingsPage.php:635
 #: templates/airwallex_gateway/payment-methods.php:50
 #: templates/braintree_gateway/payment-methods.php:70
 #: templates/mollie_gateway/payment-methods.php:62
@@ -582,11 +591,11 @@ msgstr "Statut"
 msgid "Actions"
 msgstr "Actions"
 
-#: includes/Admin/SettingsPage.php:648
+#: includes/Admin/SettingsPage.php:643
 msgid "Customer"
 msgstr "Client"
 
-#: includes/Admin/SettingsPage.php:650
+#: includes/Admin/SettingsPage.php:645
 #: includes/Modules/GatewayTools/Module.php:184
 msgid "Manage"
 msgstr "Gérer"
@@ -771,11 +780,11 @@ msgstr "Erreur de paiement"
 msgid "Your order could not be created. Please try again."
 msgstr "Votre commande n’a pas pu être créée. Veuillez réessayer."
 
-#: includes/Core/Installer.php:265
+#: includes/Core/Installer.php:284
 msgid "Stackless could not finish setting up these modules:"
 msgstr "Stackless n’a pas pu terminer la configuration de ces modules :"
 
-#: includes/Core/Installer.php:271
+#: includes/Core/Installer.php:290
 msgid ""
 "Setup will retry on the next page load. See Downloads → Tools → Debug Log "
 "(stackless-edd-*)."
@@ -2158,19 +2167,30 @@ msgstr ""
 "STACKLESS_EDD_LIVE_STORE dans wp-config.php détermine si ce site est la "
 "boutique en production."
 
-#. translators: %s: module title
-#: includes/Core/ModuleRegistry.php:157 includes/Core/ModuleRegistry.php:206
-#, php-format
-msgid "Needs the %s module enabled."
-msgstr "Nécessite que le module %s soit activé."
-
 #. translators: %s: plugin name
-#: includes/Core/ModuleRegistry.php:198
+#: includes/Core/ModuleRegistry.php:222 includes/Core/ModuleRegistry.php:323
 #, php-format
 msgid "Paused because %s is active and does the same job."
 msgstr "En pause car %s est actif et remplit la même fonction."
 
-#: includes/Core/ModuleRegistry.php:215
+#. translators: %s: module title
+#: includes/Core/ModuleRegistry.php:229
+#, php-format
+msgid ""
+"Setup of %s failed, so it stays off. See Downloads → Tools → Debug Log "
+"(stackless-edd-*), then switch it on again to retry."
+msgstr ""
+"La configuration de %s a échoué, il reste donc désactivé. Consultez "
+"Téléchargements → Outils → Journal de débogage (stackless-edd-*), puis "
+"réactivez-le pour réessayer."
+
+#. translators: %s: module title
+#: includes/Core/ModuleRegistry.php:282 includes/Core/ModuleRegistry.php:331
+#, php-format
+msgid "Needs the %s module enabled."
+msgstr "Nécessite que le module %s soit activé."
+
+#: includes/Core/ModuleRegistry.php:340
 msgid "Failed to start. See Downloads → Tools → Debug Log (stackless-edd-*)."
 msgstr ""
 "Échec du démarrage. Consultez Téléchargements → Outils → Journal de débogage "

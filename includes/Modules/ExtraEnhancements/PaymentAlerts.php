@@ -2,6 +2,8 @@
 
 namespace StacklessEDD\Modules\ExtraEnhancements;
 
+use StacklessEDD\Core\Lock;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -441,17 +443,14 @@ final class PaymentAlerts
     {
         $key = substr(hash('sha256', (!empty($payload['test']) ? 'test:' . wp_generate_uuid4() : '') . self::signature($payload)), 0, 32);
         $lock = 'stackless_edd_ee_alert_lock_' . $key;
-        $existing = (int) get_option($lock, 0);
-        if ($existing && $existing < time() - self::WINDOW) {
-            delete_option($lock);
-        }
-        if (!add_option($lock, time(), '', false)) {
+        // One alert per fingerprint per window: an atomic claim (Core\Lock) taken over once the window passed.
+        if (Lock::acquire($lock, self::WINDOW) === null) {
             return false;
         }
         $payload['attempts'] = 0;
         set_transient('stackless_edd_ee_alert_' . $key, $payload, DAY_IN_SECONDS);
         if (!self::schedule(time() + 1, self::SEND_HOOK, $key)) {
-            delete_option($lock);
+            Lock::clear($lock);
             delete_transient('stackless_edd_ee_alert_' . $key);
             \StacklessEDD\Core\Logger::log('extra_enhancements', 'A payment alert could not be queued. Check Action Scheduler or WP-Cron.', 'error');
             return false;

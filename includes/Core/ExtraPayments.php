@@ -272,9 +272,14 @@ final class ExtraPayments
     private static function change(callable $change): void
     {
         global $wpdb;
-        $lock = 'stackless-edd-' . md5($wpdb->prefix . self::OPTION);
+        // Named for this site's database and table prefix: sites sharing a database server never wait on each other.
+        $lock = 'stackless-edd-' . md5((isset($wpdb->dbname) ? (string) $wpdb->dbname : '') . ':' . $wpdb->prefix . self::OPTION);
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a named lock; webhooks arrive in parallel.
         $locked = (string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $lock)) === '1';
+        if (!$locked) {
+            // Still record it (a payment to refund must not be dropped), but leave a trace: a parallel write may be lost.
+            Logger::log('core', 'Payments to review were saved without the list lock after waiting 10 seconds.', 'warning');
+        }
         try {
             wp_cache_delete(self::OPTION, 'options');
             wp_cache_delete('alloptions', 'options');

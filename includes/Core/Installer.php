@@ -16,6 +16,10 @@ final class Installer
     public const LOCK_OPTION = 'stackless_edd_install_lock';
     /** A lock older than this was left by a request that died and can be taken over. */
     private const LOCK_TTL = 30;
+    /** Storefront requests retry a module whose install failed at most this often (admin, cron and WP-CLI always retry). */
+    public const RETRY_AFTER = 600;
+    /** When storefront requests may next retry failed installs. Never read before a failure exists. */
+    public const RETRY_OPTION = 'stackless_edd_install_retry_at';
 
     /** @var int Seconds a request waits for another one to finish recording before it gives up. */
     private static $lockWait = 5;
@@ -56,10 +60,14 @@ final class Installer
         Account::install();
         $versions = get_option(self::MODULES_OPTION, []);
         $versions = is_array($versions) ? $versions : [];
+        // A module whose install keeps failing (a missing database permission, say) must not slow every
+        // storefront page: shoppers' requests retry it at most every RETRY_AFTER seconds.
+        $failed = get_option(self::FAILURES_OPTION, []);
+        $skip = is_array($failed) && $failed && self::isStorefrontRequest() && (int) get_option(self::RETRY_OPTION, 0) > time() ? $failed : [];
         $installed = [];
         $failures = [];
         foreach ($modules->all() as $id => $module) {
-            if (($versions[$id] ?? '') === STACKLESS_EDD_VERSION) {
+            if (($versions[$id] ?? '') === STACKLESS_EDD_VERSION || isset($skip[$id])) {
                 continue;
             }
             try {
@@ -122,9 +130,11 @@ final class Installer
             update_option(self::MODULES_OPTION, $versions, false);
             if ($stored) {
                 update_option(self::FAILURES_OPTION, $stored, false);
+                update_option(self::RETRY_OPTION, time() + self::RETRY_AFTER, false);
                 add_action('admin_notices', [self::class, 'failureNotice']);
             } else {
                 delete_option(self::FAILURES_OPTION);
+                delete_option(self::RETRY_OPTION);
             }
             if ($current) {
                 update_option(self::VERSION_OPTION, STACKLESS_EDD_VERSION, false);
@@ -133,6 +143,15 @@ final class Installer
             self::unlock();
         }
         return true;
+    }
+
+    /** A shopper's page view: not the dashboard, an AJAX or REST call, a scheduled job or WP-CLI. */
+    private static function isStorefrontRequest(): bool
+    {
+        if ((defined('WP_CLI') && WP_CLI) || (function_exists('wp_doing_cron') && wp_doing_cron())) {
+            return false;
+        }
+        return !(function_exists('is_admin') && is_admin()) && !(defined('REST_REQUEST') && REST_REQUEST);
     }
 
     /** An option as stored now, not as this request cached it: another request may have written it since. */
@@ -186,7 +205,7 @@ final class Installer
      * Runs a module's install() and fails it when a table it passed to dbDelta() is missing
      * afterwards, with the database's reason for the CREATE TABLE that failed.
      */
-    private static function install(Module $module): void
+    public static function install(Module $module): void
     {
         global $wpdb;
         $tables = [];

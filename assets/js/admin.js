@@ -86,7 +86,7 @@
     var also = card.querySelector('.stackless-card__also');
     if (also) { also.remove(); }
     var blocked = card.querySelector('.stackless-card__blocked');
-    if (blocked && (!on || state.note || blocked.hasAttribute('data-needs'))) {
+    if (blocked && (!on || state.note || blocked.hasAttribute('data-needs') || blocked.hasAttribute('data-setup'))) {
       blocked.remove();
     }
     if (on && state.note) {
@@ -118,7 +118,12 @@
     fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res || !res.success) { throw new Error('save'); }
+        if (!res || !res.success) {
+          var error = new Error('save');
+          error.feedback = res && res.data && res.data.message;
+          error.cards = res && res.data && res.data.cards;
+          throw error;
+        }
         var cards = res.data.cards || {};
         if (!cards[sw.dataset.module]) {
           cards[sw.dataset.module] = { enabled: !!res.data.enabled, settingsUrl: res.data.settingsUrl, note: null };
@@ -144,9 +149,21 @@
           window.StacklessEddToast.success((res.data.enabled ? cfg.i18n.turnedOn : cfg.i18n.turnedOff).replace('%s', title.textContent.trim()));
         }
       })
-      .catch(function () {
+      .catch(function (error) {
         sw.setAttribute('aria-checked', next ? 'false' : 'true');
-        var message = (cfg.i18n && cfg.i18n.failed) || 'Could not save.';
+        // A setup failure (409) keeps the module off and says why on its card, so the reason stays after the toast.
+        if (error && error.cards && error.cards[sw.dataset.module]) {
+          var failed = card.querySelector('.stackless-card__blocked');
+          if (failed) { failed.remove(); }
+          failed = document.createElement('span');
+          failed.className = 'stackless-card__blocked';
+          failed.setAttribute('role', 'status');
+          failed.setAttribute('data-setup', '');
+          failed.innerHTML = cfg.icon || '';
+          failed.appendChild(document.createTextNode(error.cards[sw.dataset.module].note || ''));
+          card.querySelector('.stackless-card__foot').prepend(failed);
+        }
+        var message = (error && error.feedback) || (cfg.i18n && cfg.i18n.failed) || 'Could not save.';
         if (window.StacklessEddToast) { window.StacklessEddToast.error(message); } else { window.alert(message); }
       })
       .finally(function () { sw.removeAttribute('aria-busy'); });
