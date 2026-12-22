@@ -4,7 +4,7 @@ Tags: easy digital downloads, stripe, paypal, wishlist, pay what you want
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.6.1
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +167,11 @@ No. Data is kept unless you define `STACKLESS_EDD_REMOVE_ALL_DATA` as `true` in 
 From gauravtiwari.org, without a license key. Updates show up on Dashboard → Updates like any other plugin, and each package is checked against its published SHA-256 checksum before it installs.
 
 == Changelog ==
+
+= 2.7.0 =
+* New: Checkout enhancements can ask only business buyers for a street address, city and postcode, when tax and the payment method do not already need a billing address.
+* Improved: Stripe Managed Payments shows no tax note on a pay page with nothing due today.
+* New: the Dashboard lists License Bridge, the Stackless module that sells downloads whose keys a separate FluentCart store issues.
 
 = 2.6.1 =
 * Fixed: switching several modules on or off at the same moment keeps every change. Before, all but one could be lost.

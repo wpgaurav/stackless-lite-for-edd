@@ -356,14 +356,17 @@ final class UI
     public static function nav(): string
     {
         $current = self::page();
-        $links = [
+        // Staff with a single task (Pro) see only the links they can open.
+        $manager = current_user_can(SettingsPage::CAP);
+        $staff = '\\StacklessEDD\\Core\\Staff';
+        $links = $manager ? [
             SettingsPage::PARENT => ['layout-dashboard', __('Dashboard', 'stackless-lite-edd'), SettingsPage::url()],
             SettingsPage::SETTINGS => ['settings', __('Settings', 'stackless-lite-edd'), admin_url('admin.php?page=' . SettingsPage::SETTINGS)],
-        ];
-        if (SettingsPage::hasEmails()) {
+        ] : [];
+        if (SettingsPage::hasEmails() && ($manager || (class_exists($staff) && current_user_can($staff::EMAILS)))) {
             $links[SettingsPage::EMAILS] = ['mail', __('Emails', 'stackless-lite-edd'), admin_url('admin.php?page=' . SettingsPage::EMAILS)];
         }
-        if (SettingsPage::hasLicense()) {
+        if ($manager && SettingsPage::hasLicense()) {
             $links[SettingsPage::LICENSE] = ['license', __('License', 'stackless-lite-edd'), admin_url('admin.php?page=' . SettingsPage::LICENSE)];
         }
         /**

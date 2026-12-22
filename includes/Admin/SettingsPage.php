@@ -132,7 +132,9 @@ final class SettingsPage
     {
         $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Settings', 'stackless-lite-edd'), __('Settings', 'stackless-lite-edd'), self::CAP, self::SETTINGS, [$this, 'renderSettings']);
         if (self::hasEmails()) {
-            $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Emails', 'stackless-lite-edd'), __('Emails', 'stackless-lite-edd'), self::CAP, self::EMAILS, [$this, 'renderEmails']);
+            // Email designers (Core\Staff, Pro only) open Emails from the WordPress Dashboard menu.
+            $staff = '\\StacklessEDD\\Core\\Staff';
+            $this->hooks[] = (string) add_submenu_page(class_exists($staff) ? $staff::parentPage() : self::PARENT, __('Emails', 'stackless-lite-edd'), __('Emails', 'stackless-lite-edd'), class_exists($staff) ? $staff::EMAILS : self::CAP, self::EMAILS, [$this, 'renderEmails']);
         }
         if (self::hasLicense()) {
             $this->hooks[] = (string) add_submenu_page(self::PARENT, __('License', 'stackless-lite-edd'), __('License', 'stackless-lite-edd'), self::CAP, self::LICENSE, [$this, 'renderLicense']);
@@ -594,6 +596,9 @@ final class SettingsPage
         $requested = isset($_GET['email']) ? sanitize_key(wp_unslash($_GET['email'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification
         $templates = self::EMAIL_TEMPLATES;
         $editor = class_exists($templates);
+        if ($requested !== '' && isset($emails[$requested]) && !$emails[$requested]->isDesigned() && !current_user_can(self::CAP)) {
+            wp_die(esc_html__('Only store managers can change this email.', 'stackless-lite-edd'), '', ['response' => 403]);
+        }
         if ($editor && !($requested !== '' && isset($emails[$requested]) && !$emails[$requested]->isDesigned())) {
             $templates::screen($emails, [$this, 'emailsTable']);
             return;
@@ -634,7 +639,11 @@ final class SettingsPage
         echo '<div class="stackless-panel stackless-panel--flush"><div class="stackless-table-scroll"><table class="widefat striped stackless-table"><thead><tr>';
         echo '<th scope="col">' . esc_html__('Email', 'stackless-lite-edd') . '</th><th scope="col">' . esc_html__('Module', 'stackless-lite-edd') . '</th><th scope="col">' . esc_html__('Recipient', 'stackless-lite-edd') . '</th><th scope="col">' . esc_html__('Status', 'stackless-lite-edd') . '</th><th scope="col"><span class="screen-reader-text">' . esc_html__('Actions', 'stackless-lite-edd') . '</span></th>';
         echo '</tr></thead><tbody>';
+        $manager = current_user_can(self::CAP);
         foreach ($emails as $id => $email) {
+            if (!$manager && !$email->isDesigned()) {
+                continue; // Email designers edit designed emails only.
+            }
             $module = $this->modules->get($email->module());
             $url = $email->editUrl();
             echo '<tr>';

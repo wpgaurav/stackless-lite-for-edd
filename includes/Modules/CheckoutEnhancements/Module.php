@@ -6,7 +6,8 @@ defined('ABSPATH') || exit;
 
 /**
  * Checkout Enhancements: consent checkboxes with stored proof, a shorter checkout for free
- * orders, a free-order button, renamed checkout fields and text, and a trust block under payment.
+ * orders, a free-order button, an optional business address, renamed checkout fields and text,
+ * and a trust block under payment.
  *
  * EDD renders one checkout in PHP for both the [download_checkout] shortcode and the EDD Checkout
  * block, and re-renders the purchase form over AJAX when the gateway changes, so everything here
@@ -61,6 +62,9 @@ final class Module extends \StacklessEDD\Core\Module
         if (is_admin()) {
             (new Admin())->register();
         }
+
+        // Before the trust block: both print at the end of the payment details.
+        BusinessAddress::register();
 
         // Consents.
         add_action('edd_purchase_form_before_submit', [$this, 'renderConsents'], 20);

@@ -117,7 +117,9 @@ if ((string) $summary['trial'] !== '' || (string) $summary['recurring'] !== '') 
 					<?php endforeach; ?>
 					<div class="stackless-pay__totals-due"><dt><?php esc_html_e('Due today', 'stackless-lite-edd'); ?></dt><dd><?php echo esc_html((string) $summary['total']); ?></dd></div>
 				</dl>
-				<p class="stackless-pay__tax"><?php echo esc_html((string) $summary['tax_note']); ?></p>
+				<?php if ((string) $summary['tax_note'] !== '') : ?>
+					<p class="stackless-pay__tax"><?php echo esc_html((string) $summary['tax_note']); ?></p>
+				<?php endif; ?>
 			</details>
 
 			<?php // On phones the summary folds away; what renews stays in view. ?>

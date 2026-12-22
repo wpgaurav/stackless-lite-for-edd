@@ -20,6 +20,8 @@ final class Installer
     public const RETRY_AFTER = 600;
     /** When storefront requests may next retry failed installs. Never read before a failure exists. */
     public const RETRY_OPTION = 'stackless_edd_install_retry_at';
+    /** Module id => tables its install() last asked dbDelta() to create, so a health check can see one go missing later. */
+    public const TABLES_OPTION = 'stackless_edd_module_tables';
 
     /** @var int Seconds a request waits for another one to finish recording before it gives up. */
     private static $lockWait = 5;
@@ -235,6 +237,7 @@ final class Installer
             remove_filter('query', $watch, PHP_INT_MAX);
         }
         if (!$tables) {
+            self::rememberTables($module->id(), []);
             return;
         }
         $last = (string) $wpdb->last_error; // read before the checks below reset it
@@ -255,6 +258,74 @@ final class Installer
             // The message is stored in the failures option and escaped where the admin notice prints it.
             throw new \RuntimeException(sprintf('Table %s was not created.%s', implode(', ', $missing), $reasons ? ' Database error: ' . implode('; ', array_keys($reasons)) : '')); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
         }
+        self::rememberTables($module->id(), array_values(array_unique($tables)));
+    }
+
+    /**
+     * Keeps the tables a module created, written only when they changed. Two installs finishing at
+     * the same moment can drop each other's entry; that only skips a module in the health check until
+     * its next install, it never reports a table as missing.
+     *
+     * @param string[] $tables
+     */
+    private static function rememberTables(string $id, array $tables): void
+    {
+        $known = get_option(self::TABLES_OPTION, []);
+        $known = is_array($known) ? $known : [];
+        if ((array) ($known[$id] ?? []) === $tables) {
+            return;
+        }
+        $known = self::stored(self::TABLES_OPTION);
+        if ($tables) {
+            $known[$id] = $tables;
+        } else {
+            unset($known[$id]);
+        }
+        update_option(self::TABLES_OPTION, $known, false);
+    }
+
+    /**
+     * Read only: the tables that the given modules created at their last install and that are gone
+     * now (a partial restore, a manual cleanup). One SHOW TABLES query; nothing is installed or repaired.
+     *
+     * @param string[] $ids Module ids to check (the enabled ones).
+     * @return array<string,string[]> module id => missing tables
+     */
+    public static function missingTables(array $ids): array
+    {
+        global $wpdb;
+        $known = get_option(self::TABLES_OPTION, []);
+        if (!is_array($known) || !$known) {
+            return [];
+        }
+        $known = array_intersect_key($known, array_flip($ids));
+        if (!$known) {
+            return [];
+        }
+        $prefix = (string) $wpdb->prefix;
+        foreach ($known as $tables) {
+            foreach ((array) $tables as $table) {
+                if (stripos((string) $table, $prefix) !== 0) {
+                    $prefix = ''; // a table outside this site's prefix: list them all
+                }
+            }
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- must see the live schema.
+        $found = $wpdb->get_col($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($prefix) . '%'));
+        if (!is_array($found) || !$found) {
+            return []; // the query failed: the options table itself matches, so the list is never empty
+        }
+        // Case-insensitive: lower_case_table_names can lowercase what SHOW TABLES returns.
+        $present = array_flip(array_map('strtolower', array_map('strval', $found)));
+        $missing = [];
+        foreach ($known as $id => $tables) {
+            foreach ((array) $tables as $table) {
+                if (is_string($table) && $table !== '' && !isset($present[strtolower($table)])) {
+                    $missing[(string) $id][] = $table;
+                }
+            }
+        }
+        return $missing;
     }
 
     /** Keeps the database's error for the query that just ran when it was a CREATE TABLE, keyed by lowercased table. */

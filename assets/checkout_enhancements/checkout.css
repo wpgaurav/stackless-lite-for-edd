@@ -27,3 +27,9 @@
 .stackless-order-consents dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 @media (max-width:600px){.stackless-order-consents dl>div{grid-template-columns:1fr;gap:2px}.stackless-order-consents dd{text-align:left}}
 .stackless-ce-free-digital .stackless-currency-selector--checkout,.stackless-ce-free-digital .stackless-currency-selector--checkout-block{display:none!important}
+.stackless-ce-business-fieldset{margin:14px 0;padding:0;border:0}
+.stackless-ce-business-toggle{margin:0 0 10px}
+.stackless-ce-business-toggle label{display:inline-flex;align-items:flex-start;gap:8px;cursor:pointer}
+.stackless-ce-business-toggle input[type=checkbox]{flex:none;width:16px;height:16px;margin:3px 0 0;appearance:auto;-webkit-appearance:checkbox}
+.stackless-ce-business-field input{width:100%}
+.stackless-ce-business [hidden],[data-stackless-business-managed][hidden]{display:none!important}

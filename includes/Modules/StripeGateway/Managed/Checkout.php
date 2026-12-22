@@ -439,11 +439,27 @@ class Checkout
             'total' => $money((float) $order->total),
             'recurring' => $recurring,
             'trial' => $trial,
-            'tax_note' => $this->gateway->taxBehavior() === 'inclusive'
-                ? __('Prices include tax. Stripe works out the tax for your location.', 'stackless-lite-edd')
-                : __('Stripe adds sales tax or VAT for your location before you pay.', 'stackless-lite-edd'),
+            'tax_note' => self::taxNote((float) $order->total, $this->gateway->taxBehavior()),
             'seller_note' => __('Stripe is the merchant of record for this purchase and emails your receipt.', 'stackless-lite-edd'),
         ];
+    }
+
+    /**
+     * The tax line under the totals. Nothing to pay today (a free trial or a fully discounted
+     * first payment) means no tax to explain, so the note is left out.
+     *
+     * @param float  $total    What the order charges today.
+     * @param string $behavior The gateway's tax behavior: inclusive or exclusive.
+     */
+    public static function taxNote(float $total, string $behavior): string
+    {
+        if ($total <= 0) {
+            return '';
+        }
+
+        return $behavior === 'inclusive'
+            ? __('Prices include tax. Stripe works out the tax for your location.', 'stackless-lite-edd')
+            : __('Stripe adds sales tax or VAT for your location before you pay.', 'stackless-lite-edd');
     }
 
     /** "every month", "every 3 weeks". */

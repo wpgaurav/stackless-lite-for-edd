@@ -234,6 +234,18 @@ return [
             __('A Licenses tab where customers manage their sites', 'stackless-lite-edd'),
         ],
     ],
+    'license-bridge' => [
+        'title' => __('License Bridge (beta)', 'stackless-lite-edd'),
+        'description' => __('Pair selected downloads with a separate FluentCart licensing store. Requires administrator setup and a shared secret.', 'stackless-lite-edd'),
+        'docs' => 'software-and-access/license-bridge',
+        'group' => 'access',
+        'icon' => 'arrows-exchange',
+        'features' => [
+            __('Sell here while a FluentCart license server issues, validates and updates the keys', 'stackless-lite-edd'),
+            __('Downloads and price options paired with central plans, verified before anything is sent', 'stackless-lite-edd'),
+            __('Keys on the account page and in one email per order, refunds and renewals kept in step', 'stackless-lite-edd'),
+        ],
+    ],
     'page-access' => [
         'title' => __('Page access', 'stackless-lite-edd'),
         'description' => __('Unlock chosen pages for customers who buy a download. Private pages stay hidden from everyone else; subscribers keep access while active.', 'stackless-lite-edd'),

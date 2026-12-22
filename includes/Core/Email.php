@@ -19,9 +19,10 @@ defined('ABSPATH') || exit;
  * An email can instead take its subject, heading, text and look from Stackless → Emails (the email
  * templates in Core\Email\Templates, Stackless only): it returns the template's id from
  * designTemplateId() and its placeholder values from designVars(). Its on/off switch (and, for admin
- * emails, its recipients) stay in this email's option and are edited in the template's editor. While
- * the theme overrides the older body template, that file is still sent, with the editor's subject and
- * heading.
+ * emails, its recipients) stay in this email's option and are edited in the template's editor; an email
+ * that is always sent returns false from canBeTurnedOff(). While the theme overrides the older body
+ * template, that file is still sent, with the editor's subject, heading and closing text (the body's
+ * additional_content). A send that lacks the template's required value (see Templates) is not sent.
  */
 abstract class Email
 {
@@ -55,6 +56,15 @@ abstract class Email
     }
 
     public function enabledByDefault(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Whether the store can switch this email off. An email that is always sent when it is needed
+     * (such as an invoice you choose to email) returns false, and its editor shows no switch.
+     */
+    public function canBeTurnedOff(): bool
     {
         return true;
     }
@@ -216,7 +226,13 @@ abstract class Email
         if ($this->isDesigned()) {
             $templates = self::TEMPLATES;
             $id = $this->designTemplateId();
-            $designed = $templates::render($id, $this->designVars($args, $placeholders), $this->designFields($args));
+            $vars = $this->designVars($args, $placeholders);
+            if ($templates::missingRequired($id, $vars)) {
+                // A gift card without its code or a download email without a usable link helps nobody.
+                Logger::log('emails', sprintf('Email "%s" to %s was not sent: a value it needs is missing.', $this->id(), $to), 'warning');
+                return false;
+            }
+            $designed = $templates::render($id, $vars, $this->designFields($args));
             if (!$designed) {
                 return false;
             }
@@ -228,9 +244,13 @@ abstract class Email
                 }
                 return $sent;
             }
-            // The theme still overrides the older body template: send that, with the editor's subject and heading.
+            // The theme still overrides the older body template: send that, with the editor's subject,
+            // heading and closing text.
             $subject = (string) $designed['subject'];
             $heading = (string) $designed['heading'];
+            if (array_key_exists('additional_content', $args)) {
+                $args['additional_content'] = (string) ($designed['footer'] ?? '');
+            }
             $body = stackless_edd_get_template_html($this->template(), $args + ['email' => $this, 'heading' => $heading]);
         } else {
             $subject = $this->subject($placeholders);

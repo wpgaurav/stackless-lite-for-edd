@@ -40,6 +40,9 @@ final class Plugin
         RefundForm::boot();
         Account::boot();
         BuyerName::boot();
+        if (class_exists(Staff::class)) {
+            Staff::boot(); // Pro only: Lite builds leave Core/Staff.php out.
+        }
         $this->modules->discover();
         Installer::maybeUpgrade($this->modules);
         $this->modules->bootEnabled();
